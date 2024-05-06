@@ -1,11 +1,12 @@
 import { View,Text, SafeAreaView, Platform, TouchableOpacity }  from "react-native";
 import Input from "../../Common/TextInput";
+import Button from "../../Common/button";
 
 const LogIn = ({navigation}) => {
     return ( 
         <SafeAreaView className="flex-1 bg-[#F7F7F7]">
             <View className={` ${Platform.OS==='android' ? 'mt-[18px]':'mt-[12px]'}`}>
-                <Text className="mx-auto"> Logo</Text>
+                <Text className="mx-auto font-[]"> Logo</Text>
 
                 <View className="w-[390px] mx-auto items-center mt-[38px] h-[49px] justify-between ">
                     <Text className="text-[25px] font-[500] leading-[30.26px] "> Welcome back!</Text>
@@ -29,12 +30,10 @@ const LogIn = ({navigation}) => {
                     </View>
 
                     <Text className="mx-[18px] text-[10px] leading-[12.1px]  mt-[12px]">
-                       Forgot password? <Text className="underline"> Reset password </Text>                  
+                       Forgot password? <Text className="underline">Reset password </Text>                  
                      </Text>
                    
-                    <TouchableOpacity className="h-[50px] bg-[#3BB855] mx-[18px] justify-center items-center rounded-[10px] mt-[38px]" >
-                        <Text className="font-[500] text-[14px] leading-[16.94px] text-white">Create account</Text>
-                    </TouchableOpacity>
+                    <Button name={'Sign In'}/>
 
                     <View className="mt-[25] mx-auto ">
                         <Text className="text-[14px] leading-[16.94px] ">Don&apos;t have an account?<Text onPress={() =>navigation.navigate('CreateAccount') } className="text-[#3BB855] underline"> Create account</Text></Text>

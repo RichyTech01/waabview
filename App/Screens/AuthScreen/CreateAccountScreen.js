@@ -1,23 +1,27 @@
-import { View, Text, SafeAreaView, Platform, TouchableOpacity } from "react-native";
+import { View, Text, SafeAreaView, Platform, TouchableOpacity, KeyboardAvoidingView, ScrollView, Keyboard } from "react-native";
 import Input from "../../Common/TextInput";
+import Button from "../../Common/button";
 
 
 const CreateAccountScreen = ({navigation}) => {
     return ( 
-        <SafeAreaView className="flex-1 bg-[#F7F7F7]">
-            <View className={` ${Platform.OS==='android' ? 'mt-[18px]':'mt-[12px]'}`}>
-                <Text className="mx-auto"> Logo</Text>
+        <SafeAreaView className="flex-1 bg-[#F7F7F7]  ">
+            <KeyboardAvoidingView  behavior={Platform.OS === 'ios' ? 'padding' : 'height'} className="flex-1" > 
+            <View className="flex-1">
+            <ScrollView className="">
+            <View className={`flex-1 ${Platform.OS==='android' ? 'mt-[18px]':'mt-[12px]'}`} onPress={Keyboard.dismiss}>
+                <Text className="mx-auto "> Logo</Text>
 
                 <View className="w-[390px] mx-auto items-center mt-[38px] h-[49px] justify-between ">
                     <Text className="text-[25px] font-[500] leading-[30.26px] ">Create an account</Text>
-                    <Text className="text-[#000000CC] text-[12px] leading-[14.52px]">Get started with our shopfront by creating your account</Text>
+                    <Text className="text-[#000000CC] text-[12px] leading-[14.52px] ">Get started with our shopfront by creating your account</Text>
                 </View>
 
                 <View className="mt-[20px]">
-                  <View className="mt-[19]">
+                     <View className="mt-[19]">
                         <Input
-                          placeholder="Enter your full name"
-                          label="Full name"
+                          placeholder="Enter your full name" 
+                          label="Full name" 
                         />
                     </View>
 
@@ -35,20 +39,22 @@ const CreateAccountScreen = ({navigation}) => {
                         />
                     </View>
 
-                    <Text className="mx-[18px] text-[10px] leading-[12.1px]  mt-[13px]">
-                       By creating an account I accept waabot <Text onPress={() => navigation.navigate('TermsAndCondition')} className="underline">terms and conditions</Text> 
-                    </Text>
-                   
-                    <TouchableOpacity className="h-[50px] bg-[#3BB855] mx-[18px] justify-center items-center rounded-[10px] mt-[38px]" >
-                        <Text className="font-[500] text-[14px] leading-[16.94px] text-white">Create account</Text>
-                    </TouchableOpacity>
+                    <View>
+                        <Text className="mx-[18px] text-[10px] leading-[12.1px]  mt-[14px]">
+                           By creating an account I accept waabot <Text onPress={() => navigation.navigate('TermsAndCondition')} className="underline">terms and conditions</Text> 
+                        </Text>
+                    
+                        <Button name={'Create Account'}/>
 
-                    <View className="mt-[25] mx-auto ">
-                        <Text className="text-[14px] leading-[16.94px] ">Already have an account? <Text onPress={() =>navigation.navigate('LogIn') } className="text-[#3BB855] underline"> Sign in</Text></Text>
+                        <View className="mt-[25] mx-auto ">
+                            <Text className="text-[14px] leading-[16.94px] ">Already have an account? <Text onPress={() =>navigation.navigate('LogIn') } className="text-[#3BB855] underline"> Sign in</Text></Text>
+                        </View>
                     </View>
                 </View>
             </View>
-
+            </ScrollView>
+            </View>
+            </KeyboardAvoidingView>
         </SafeAreaView>
      );
 }

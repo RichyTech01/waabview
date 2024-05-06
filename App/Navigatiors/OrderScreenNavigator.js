@@ -6,7 +6,7 @@ const Stack = createNativeStackNavigator();
 const OrderScreenNavigator = () => {
     return ( 
         <Stack.Navigator>
-            <Stack.Screen name="Order" component={OrderScreen} />
+            <Stack.Screen name="OrderS" component={OrderScreen} />
         </Stack.Navigator>
      );
 }

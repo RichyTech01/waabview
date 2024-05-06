@@ -2,6 +2,7 @@ import { View, Text, SafeAreaView,Image, TouchableOpacity } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
 const AddIcon = require('../../Assets/AddIcon.png')
+
 const StoreScreen = () => {
 
     const navigation = useNavigation();
