@@ -44,7 +44,7 @@ const CreateAccountScreen = ({navigation}) => {
                            By creating an account I accept waabot <Text onPress={() => navigation.navigate('TermsAndCondition')} className="underline">terms and conditions</Text> 
                         </Text>
                     
-                        <Button name={'Create Account'}/>
+                        <Button name={'Create Account'} onPress={() => navigation.navigate('TabBarNavigator')}/>
 
                         <View className="mt-[25] mx-auto ">
                             <Text className="text-[14px] leading-[16.94px] ">Already have an account? <Text onPress={() =>navigation.navigate('LogIn') } className="text-[#3BB855] underline"> Sign in</Text></Text>

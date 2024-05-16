@@ -1,4 +1,5 @@
-import { Image } from "react-native";
+import { Image, Platform } from "react-native";
+
 
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import HomeScreenNavigator from "./HomeScreenNavigator";
@@ -9,7 +10,11 @@ import ProfileScreeenNavigator from "./ProfileScreeenNavigator";
 
 const HomeIcon = require('../Assets/butomTabIcon/homeTabIcon.png')
 const ActiveHomeIcon = require('../Assets/butomTabIcon/homeTabIconActive.png')
-const StoreIcon = require('../Assets/butomTabIcon/StoreTabIconActive.png')
+const StoreIcon = require('../Assets/shop.png')
+const StoreIconActive = require('../Assets/butomTabIcon/StoreTabIconActive.png')
+const OrderIcon = require('../Assets/butomTabIcon/OrdersTabIcon.png')
+const ProfileIcon = require('../Assets/butomTabIcon/ProfileTabIcon.png')
+
 
 const Tab = createBottomTabNavigator()
 
@@ -21,17 +26,21 @@ const TabBarNavigator = () => {
             tabBarStyle:{
                 height: 79,
                 backgroundColor:'#FFFFFF',
-                borderTopColor:'#0000000D'
+                borderTopColor:'#0000000D',
             },
             tabBarLabelStyle:{
-                fontSize:12
+                fontSize:12,
+                marginBottom: Platform.OS === 'android'? 21:null
+            },
+            tabBarIconStyle:{
+                marginTop: Platform.OS === 'android'? 10:2,
             }
              
         }}>
             <Tab.Screen options={{headerShown:false, tabBarIcon:({focused}) => <Image source={!focused ? HomeIcon: ActiveHomeIcon}/>}}  name="Home" component={HomeScreenNavigator}/>
-            <Tab.Screen options={{headerShown:false, }}  name="Store" component={StoreScreenNavigator}/>
-            <Tab.Screen options={{headerShown:false, }}  name="Order" component={OrderScreenNavigator}/>
-            <Tab.Screen options={{headerShown:false, }}  name="profile" component={ProfileScreeenNavigator}/>
+            <Tab.Screen options={{headerShown:false,tabBarIcon:({focused}) => <Image source={!focused ? StoreIcon: StoreIconActive}/> }}  name="Store" component={StoreScreenNavigator}/>
+            <Tab.Screen options={{headerShown:false, tabBarIcon:({focused}) => <Image source={!focused ? OrderIcon: StoreIconActive}/> }}  name="Order" component={OrderScreenNavigator}/>
+            <Tab.Screen options={{headerShown:false, tabBarIcon:({focused}) => <Image source={!focused ? ProfileIcon: StoreIconActive}/> }}  name="Account" component={ProfileScreeenNavigator}/>
         </Tab.Navigator>
      );
 }

@@ -6,7 +6,7 @@ const Stack = createNativeStackNavigator();
 const ProfileScreeenNavigator = () => {
     return ( 
         <Stack.Navigator>
-            <Stack.Screen name="Profile" component={ProfileScreen} />
+            <Stack.Screen options={{headerShown: false, }} name="Profile" component={ProfileScreen} />
         </Stack.Navigator>
      );
 }

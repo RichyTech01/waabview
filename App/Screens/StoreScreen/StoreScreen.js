@@ -1,39 +1,67 @@
-import { View, Text, SafeAreaView,Image, TouchableOpacity } from "react-native";
-import { useNavigation } from "@react-navigation/native";
+import { View, Text, SafeAreaView,Image, TouchableOpacity,} from "react-native";
+import { useState } from "react";
 
-const AddIcon = require('../../Assets/AddIcon.png')
 
-const StoreScreen = () => {
+import PublishedDataRender from "../../DataRendering/StoreDataRendering/PublishedDataRender";
+import UnPublishedDataRender from "../../DataRendering/StoreDataRendering/UnPublishedDataRender";
 
-    const navigation = useNavigation();
+
+const StoreScreen = ({navigation}) => {
+
+  const [isPublishedActive, setIsPublishedActive] = useState(true);
+  const [isUnpublishedActive, setIsUnpublishedActive] = useState(false);
+
+
+  const activatePublished = () => {
+    setIsPublishedActive(true);
+    setIsUnpublishedActive(false);
+  };
+
+  const activateUnpublished = () => {
+    setIsPublishedActive(false);
+    setIsUnpublishedActive(true);
+  };
+
 
     return ( 
-        <SafeAreaView className="flex-1  ">
+        <SafeAreaView className="flex-1 bg-[#F7F7F7]">
+            <View className="flex-1">
             <View className="mt-[12] h-[80px] justify-between mx-[20px]">
               <Text className="font-[500] text-[18px] leading-[21px] ">stores</Text>
 
                <View className="flex-row justify-between ">
-                    <View className="w-[48.5%] border-b-[4px] border-b-[#3BB855] items-center h-[26px]">
-                    <Text className="text-[12px] leading-[14.52px] ">Published</Text>
-                    </View>
-                    <View className="w-[48.5%] border-b-[4px] border-b-[#CFCFCF] items-center h-[26px] ">
-                    <Text className="text-[12px] leading-[14.52px] ">UnPublished</Text>
-                    </View>
+                    <TouchableOpacity onPress={activatePublished} className="w-[48.5%] justify-between items-center h-[26px]">
+                    <Text className={`text-[12px] leading-[14.52px]  ${isPublishedActive? 'text-[#000000]':' text-[#00000080]'}`}>Published</Text>
+                      <View className={` w-[100%] rounded-[4px] h-[4px] ${isPublishedActive ? 'bg-[#3BB855]' : 'bg-[#CFCFCF]'}`}></View>
+                    </TouchableOpacity>
+                    
+                    <TouchableOpacity onPress={activateUnpublished} className="w-[48.5%] items-center h-[26px] justify-between ">
+                      <Text className={`text-[12px] leading-[14.52px]  ${isUnpublishedActive? 'text-[#000000]':' text-[#00000080]'}`}>UnPublished</Text>
+                      <View className={` w-[100%] rounded-[4px] h-[4px] ${isUnpublishedActive ? 'bg-[#3BB855]' : 'bg-[#CFCFCF]'}`}></View>
+                    </TouchableOpacity>
                </View> 
             </View>
 
-            <View className="mx-[20px] ">
-                <View className="h-[54px] w-[236px] items-center mx-auto mt-[150px] justify-between">
-                    <Text className="font-[500] text-[16px] leading-[19.36px] text-center">No published store yet</Text>
-                    <Text className=" text-center text-[12px] leaing-[14.52px] text-[#00000099]">You haven&apos;t published a store yet, click the + button below to create one</Text>
-                </View>
-            </View>
 
-            <TouchableOpacity className="h-[50px] w-[50px] bg-[#3BB855] rounded-full absolute bottom-0 right-0 mb-[30] justify-center items-center mr-[20] border border-[#3BB855]" onPress={() => navigation.navigate('NewStore')} >
-                <Image source={AddIcon} />
-            </TouchableOpacity>
+            {isPublishedActive && (
+            <View className="mx-[20px] ">
+               <PublishedDataRender />
+            </View>
+            )}
+
+          {isUnpublishedActive && (
+             <View className="mx-[20px]">
+               <UnPublishedDataRender/>
+             </View>
+
+            )}
+
+           
+            </View>
+      
         </SafeAreaView>
      );
 }
+
  
 export default StoreScreen;
