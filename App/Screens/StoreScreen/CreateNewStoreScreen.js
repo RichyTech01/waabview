@@ -1,8 +1,9 @@
-import { View, Text, SafeAreaView, Platform, Image, TextInput, StatusBar, KeyboardAvoidingView, Keyboard, Pressable } from "react-native";
+import { View, SafeAreaView, Platform, Image, TextInput, StatusBar, KeyboardAvoidingView, Keyboard, Pressable } from "react-native";
 import { useState } from "react";
 import { CommonActions } from "@react-navigation/native";
 
-
+import CustomText from "../../Common/CustomText";
+import SmallText from "../../Common/SmallText";
 import Header from "../../Common/Header";
 import Button from "../../Common/button";
 import Input from "../../Common/TextInput";
@@ -10,8 +11,8 @@ import Input from "../../Common/TextInput";
 
 const CreateStoreScreen = ({navigation}) => {
 
-    const storeCreatedSuccess = require('../../Assets/🎉.png')
-    const DownArrow = require('../../Assets/DownArrow.png')
+    const storeCreatedSuccess = require('../../Assets/Icons/🎉.png')
+    const DownArrow = require('../../Assets/Icons/DownArrow.png')
  
     
     const [isFocused, setIsFocused] = useState(false)
@@ -28,7 +29,7 @@ const CreateStoreScreen = ({navigation}) => {
         <SafeAreaView className='flex-1 bg-white '>
         <KeyboardAvoidingView className="flex-1" behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
         <StatusBar backgroundColor={"white"}/>
-        <View className="mt-[12px]  flex-1" onpress={Keyboard.dismiss}>
+        <View className="  flex-1" onpress={Keyboard.dismiss}>
            <Header
             label='New Store'
             onPress={() => navigation.dispatch(CommonActions.goBack())}
@@ -37,7 +38,7 @@ const CreateStoreScreen = ({navigation}) => {
             {storeSuccesful ? (
                 <View className="flex-grow">
             <View className=" mt-[20px] text-[] mx-[20px]">
-                <Text className="text-[#000000CC] text-[12px] leading-[18px]  ">Enter details for new store below. Details can be edited in the settings tab</Text>
+                <SmallText className="text-[#000000CC] text-[12px] leading-[18px]  ">Enter details for new store below. Details can be edited in the settings tab</SmallText>
             </View>
 
             <View className="mt-[20px]  ">
@@ -48,7 +49,7 @@ const CreateStoreScreen = ({navigation}) => {
             </View>
 
             <View className="mt-[20px] mx-[18px] h-[72px] justify-between">
-                <Text>currency</Text>
+                <SmallText>currency</SmallText>
                 <View className="flex-row items-center ">
                     <TextInput 
                         className={`flex-1 border bg-[#F0EFF4] h-[50px] pl-3 rounded-[7px]   ${isFocused ? 'border-[#3BB855]':'border-[#DDDCE6]'}  `}
@@ -62,9 +63,9 @@ const CreateStoreScreen = ({navigation}) => {
                 </View>
                 {showCurrencies ? (
                 <View className="bg-white mx-[20px] absolute bottom-0 right-0 ">
-                <Text>Currency 1</Text>
-                <Text>Currency 2</Text>
-                <Text>Currency 3</Text>
+                <SmallText>Currency 1</SmallText>
+                <SmallText>Currency 2</SmallText>
+                <SmallText>Currency 3</SmallText>
                 </View>
             ) : null}
             </View>
@@ -87,10 +88,10 @@ const CreateStoreScreen = ({navigation}) => {
         <View className="flex-1 mx-auto items-center mt-[140]">
             <Image source={storeCreatedSuccess}/>
             <View className="h-[60px] justify-between items-center mt-[25]">
-              <Text className="text-[16px] font-[500] leading-[19.36px] ">Store created successfully </Text>
-              <Text className="text-[12px] leading-[18] text-center ">Your store has been successfully created and is now in the un-published tab  </Text>
+              <CustomText className="text-[16px] font-[500] leading-[19.36px] ">Store created successfully </CustomText>
+              <SmallText className="text-[12px] leading-[18] text-center ">Your store has been successfully created and is now in the un-published tab  </SmallText>
            </View>
-           <Text onpress={() => navigation.dispatch(CommonActions.goBack())} className="text-[#3BB855] text-[12px] font-[500] leading-[14.52px] mt-[40]">View store</Text>
+           <CustomText onpress={() => navigation.dispatch(CommonActions.goBack())} className="text-[#3BB855] text-[12px] font-[500] leading-[14.52px] mt-[40]">View store</CustomText>
         </View>
         )}
         </View>

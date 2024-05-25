@@ -1,19 +1,20 @@
-import { Image, Platform } from "react-native";
-
-
+import { Platform } from "react-native";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
+import { View } from "react-native";
+
+
 import HomeScreenNavigator from "./HomeScreenNavigator";
 import OrderScreenNavigator from "./OrderScreenNavigator";
 import StoreScreenNavigator from "./StoreScreenNavigator";
-import ProfileScreeenNavigator from "./ProfileScreeenNavigator";
- 
+import AccountScreenNavigator from "./AccountScreenNavigator"; 
+import ChatScreenNavigator from "./ChatScreenNavigator";
 
-const HomeIcon = require('../Assets/butomTabIcon/homeTabIcon.png')
-const ActiveHomeIcon = require('../Assets/butomTabIcon/homeTabIconActive.png')
-const StoreIcon = require('../Assets/shop.png')
-const StoreIconActive = require('../Assets/butomTabIcon/StoreTabIconActive.png')
-const OrderIcon = require('../Assets/butomTabIcon/OrdersTabIcon.png')
-const ProfileIcon = require('../Assets/butomTabIcon/ProfileTabIcon.png')
+
+import Home from "../Assets/Svg/Home.svg"
+import Store from  "../Assets/Svg/Store.svg"
+import Order from "../Assets/Svg/Order.svg"
+import Chat from "../Assets/Svg/Chat.svg"
+import Profile from "../Assets/Svg/Account.svg"
 
 
 const Tab = createBottomTabNavigator()
@@ -22,25 +23,30 @@ const TabBarNavigator = () => {
 
     return ( 
         <Tab.Navigator screenOptions={{
-            tabBarActiveTintColor:'green',
+            tabBarActiveTintColor:'#3BB855',
             tabBarStyle:{
-                height: 79,
+                height:79,
                 backgroundColor:'#FFFFFF',
                 borderTopColor:'#0000000D',
+                justifyContent:'center',
+                alignItems:'center',
             },
             tabBarLabelStyle:{
                 fontSize:12,
-                marginBottom: Platform.OS === 'android'? 21:null
+                fontFamily:'Inter-Regular',
             },
-            tabBarIconStyle:{
-                marginTop: Platform.OS === 'android'? 10:2,
+        
+            tabBarItemStyle:{
+                marginBottom: Platform.OS === 'ios' ? null:15,
+                marginTop: Platform.OS === 'ios' ? null:15,
             }
-             
+            
         }}>
-            <Tab.Screen options={{headerShown:false, tabBarIcon:({focused}) => <Image source={!focused ? HomeIcon: ActiveHomeIcon}/>}}  name="Home" component={HomeScreenNavigator}/>
-            <Tab.Screen options={{headerShown:false,tabBarIcon:({focused}) => <Image source={!focused ? StoreIcon: StoreIconActive}/> }}  name="Store" component={StoreScreenNavigator}/>
-            <Tab.Screen options={{headerShown:false, tabBarIcon:({focused}) => <Image source={!focused ? OrderIcon: StoreIconActive}/> }}  name="Order" component={OrderScreenNavigator}/>
-            <Tab.Screen options={{headerShown:false, tabBarIcon:({focused}) => <Image source={!focused ? ProfileIcon: StoreIconActive}/> }}  name="Account" component={ProfileScreeenNavigator}/>
+            <Tab.Screen options={{headerShown:false, tabBarIcon:({focused}) =>  focused? (<Home stroke="#3BB855"/>) : (<Home stroke="#808080"/>)}} name="Home" component={HomeScreenNavigator}/>
+            <Tab.Screen options={{headerShown:false,tabBarIcon:({focused}) =>  focused? (<Store stroke="#3BB855"/>) : (<Store stroke="#808080"/>)}} name="Store" component={StoreScreenNavigator}/>
+            <Tab.Screen options={{headerShown:false, tabBarIcon:({focused}) => focused? (<Order stroke="#3BB855"/>) : (<Order stroke="#808080"/>)}}  name="Order" component={OrderScreenNavigator}/>
+            <Tab.Screen options={{headerShown:false, tabBarIcon:({focused}) => focused? (<Chat stroke="#3BB855"/>) : (<Chat stroke="#808080"/>)}}  name="Chats" component={ChatScreenNavigator}/>
+            <Tab.Screen options={{headerShown:false, tabBarIcon:({focused}) => focused? (<Profile stroke="#3BB855"/>) : (<Profile stroke="#808080"/>)}} name="Account" component={AccountScreenNavigator}/>
         </Tab.Navigator>
      );
 }

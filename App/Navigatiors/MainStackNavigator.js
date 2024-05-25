@@ -10,10 +10,13 @@ import PublishedStoreDetailsScreen from "../Screens/StoreScreen/PublishedStoreSc
 import CreateNewProductScreen from "../Screens/StoreScreen/CreateNewProductScreen";
 import PublishedOrderDetails from "../Screens/StoreScreen/PublishedStoreScreens/PublishedOrderDetailsScreen";
 import CustomerComplaint from "../Screens/HomeScreen/CustomerComplaint";
-import AuthNavigator from "./AuthNavigator";
+// import AuthNavigator from "./AuthNavigator";
 import EditAccountScreen from "../Screens/AccountScreen/EditAccountScreen";
 import AccountOverviewScreen from "../Screens/AccountScreen/AccountOverviewScreen";
 import AccountNotificationsScreen from "../Screens/AccountScreen/AccountNotificationsScreen";
+import ConnectedChannels from "../Screens/AccountScreen/ConnectedChannels";
+import ChatScreen from "../Screens/ChatsScreen/ChatListScreen";
+
 
 const Stack = createNativeStackNavigator();
 
@@ -21,8 +24,7 @@ const Stack = createNativeStackNavigator();
 const MainStackNavigator = () => {
 
     return ( 
-        <Stack.Navigator initialRouteName="AuthNav">
-            <Stack.Screen options={{headerShown:false}} name="AuthNav" component={AuthNavigator} />
+        <Stack.Navigator initialRouteName="TabBarN">
             <Stack.Screen options={{headerShown:false}} name="TabBarN" component={TabBarNavigator} />
             <Stack.Screen options={{headerShown:false}} name="NotificationS" component={NotificationScreen} />
             <Stack.Screen options={{headerShown:false}} name="CreateStoreS" component={CreateStoreScreen} />
@@ -37,6 +39,8 @@ const MainStackNavigator = () => {
             <Stack.Screen options={{headerShown:false}} name="EditAccountS" component={EditAccountScreen} />
             <Stack.Screen options={{headerShown:false}} name="AccountOverviewS" component={AccountOverviewScreen} />
             <Stack.Screen options={{headerShown:false}} name="AccountNotificationsS" component={AccountNotificationsScreen} />
+            <Stack.Screen options={{headerShown:false}} name="Chat" component={ChatScreen} />
+            <Stack.Screen options={{headerShown:false}} name="ConnectedC" component={ConnectedChannels} />
         </Stack.Navigator>
      );
 }

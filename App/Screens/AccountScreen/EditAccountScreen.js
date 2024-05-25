@@ -1,6 +1,7 @@
-import { View, Text, SafeAreaView  } from "react-native";
+import { View,  SafeAreaView  } from "react-native";
 
-
+import CustomText from "../../Common/CustomText";
+import SmallText from "../../Common/SmallText";
 import Input from "../../Common/TextInput";
 import Button from "../../Common/button";
 import Header from "../../Common/Header";
@@ -15,7 +16,7 @@ const EditAccountScreen = () => {
 
           <View className="mt-[30px] mx-auto h-[124px] justify-between">
              <View className="rounded-full bg-green-300 h-[100px] w-[100px] mx-auto "></View>
-             <Text className=" ">Change photo</Text>
+             <SmallText className=" ">Change photo</SmallText>
           </View>
 
           <View className="h-[244px] justify-between mt-[30]">

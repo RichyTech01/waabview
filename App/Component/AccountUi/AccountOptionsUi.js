@@ -1,13 +1,16 @@
-import { View, Text, Image, Pressable } from "react-native";
+import { View, Image, Pressable } from "react-native";
+
+import CustomText from "../../Common/CustomText";
+import SmallText from "../../Common/SmallText";
 
 import { useNavigation } from "@react-navigation/native";
 
-const SettingsImg = require('../../Assets/settingsIcon.png')
-const arrowRight = require('../../Assets/Vector (9).png')
-const LogoutImg = require('../../Assets/logout.png')
-const NotificationImg = require('../../Assets/notification.png')
-const EditAccountImg = require('../../Assets/EditAccountDetails.png')
-const OverviewImg = require('../../Assets/OverView.png')
+const SettingsImg = require('../../Assets/Icons/settingsIcon.png')
+const arrowRight = require('../../Assets/Icons/Vector (9).png')
+const LogoutImg = require('../../Assets/Icons/logout.png')
+const NotificationImg = require('../../Assets/Icons/notification.png')
+const EditAccountImg = require('../../Assets/Icons/EditAccountDetails.png')
+const OverviewImg = require('../../Assets/Icons/OverView.png')
 
 const AccountOptionsUi = () => {
 
@@ -16,16 +19,16 @@ const AccountOptionsUi = () => {
     return ( 
         <View className="mt-[40] ">
             <View className="h-[251px] border border-[#EFEFEF] px-[15px] rounded-[11px] ">
-                <Pressable className="flex-row items-center justify-between  ">
+                <Pressable className="flex-row items-center justify-between  " onPress={()=> navigation.navigate('ConnectedC')}>
                      <View className="w-[11%] h-[62.75px] justify-center ">
                         <View className="bg-[#5F8EEB33] rounded-full w-[30px] h-[30px] justify-center items-center ">
                           <Image source={SettingsImg} />
                         </View>
                      </View>
 
-                   <View className=" flex-col w-[89%] border-b border-b-[#EFEFEF] h-[62.75px] justify-center">
+                   <View className=" flex-col w-[89%] border-b border-b-[#EFEFEF] h-[62.75px] justify-center ">
                       <View className="flex-row items-center justify-between ">
-                         <Text className="text-[12px] leading-[14.52px]  ">Connected channels</Text>
+                         <SmallText className="text-[12px] leading-[14.52px]  ">Connected channels</SmallText>
                          <Image source={arrowRight}/>
                      </View>
                    </View>
@@ -40,7 +43,7 @@ const AccountOptionsUi = () => {
 
                    <View className=" flex-col w-[89%] border-b border-b-[#EFEFEF] h-[62.75px] justify-center">
                       <View className="flex-row items-center justify-between ">
-                         <Text className="text-[12px] leading-[14.52px]  ">Account overview</Text>
+                         <SmallText className="text-[12px] leading-[14.52px]  ">Account overview</SmallText>
                          <Image source={arrowRight}/>
                      </View>
                    </View>
@@ -55,7 +58,7 @@ const AccountOptionsUi = () => {
 
                    <View className=" flex-col w-[89%] border-b border-b-[#EFEFEF] h-[62.75px] justify-center">
                       <View className="flex-row items-center justify-between ">
-                         <Text  className="text-[12px] leading-[14.52px]  ">Edit account detials</Text>
+                         <SmallText  className="text-[12px] leading-[14.52px]  ">Edit account detials</SmallText>
                          <Image source={arrowRight}/>
                      </View>
                    </View>
@@ -70,7 +73,7 @@ const AccountOptionsUi = () => {
 
                    <View className=" flex-col w-[89%] h-[62.75px] justify-center">
                       <View className="flex-row items-center justify-between ">
-                         <Text className="text-[12px] leading-[14.52px]  ">Notifications</Text>
+                         <SmallText className="text-[12px] leading-[14.52px]  ">Notifications</SmallText>
                          <Image source={arrowRight}/>
                      </View>
                    </View>
@@ -88,7 +91,7 @@ const AccountOptionsUi = () => {
 
                    <View className=" flex-col w-[89%] border-b border-b-[#EFEFEF] h-[65.5px] justify-center">
                       <View className="flex-row items-center justify-between ">
-                         <Text className="text-[12px] leading-[14.52px]  "> Disable account</Text>
+                         <SmallText className="text-[12px] leading-[14.52px]  "> Disable account</SmallText>
                          <Image source={arrowRight}/>
                      </View>
                    </View>
@@ -103,7 +106,7 @@ const AccountOptionsUi = () => {
 
                    <View className=" flex-col w-[89%] h-[65.5px] justify-center">
                       <View className="flex-row items-center justify-between ">
-                         <Text className="text-[12px] leading-[14.52px] text-[#FF0000]">Logout</Text>
+                         <SmallText className="text-[12px] leading-[14.52px] text-[#FF0000]">Logout</SmallText>
                          <Image source={arrowRight}/>
                      </View>
                    </View>

@@ -1,15 +1,15 @@
-import { View, Text, SafeAreaView, TextInput, Switch, KeyboardAvoidingView, ScrollView, Image, Keyboard, Platform,  } from "react-native";
-
-import { useState } from "react";
+import { View, SafeAreaView, TextInput,  KeyboardAvoidingView, ScrollView, Image, Keyboard, Platform,  } from "react-native";
 
 
+import CustomText from "../../Common/CustomText";
+import SmallText from "../../Common/SmallText";
 import ToggleSwitch from "../../Common/Switch";
 import Input from "../../Common/TextInput";
 import Header from "../../Common/Header";
 import Button from "../../Common/button";
 
 
-const GalleryImg = require('../../Assets/gallery 1.png')
+const GalleryImg = require('../../Assets/Icons/gallery 1.png')
 
 
 const CreateNewProductScreen = ({navigation}) => {
@@ -24,7 +24,7 @@ const CreateNewProductScreen = ({navigation}) => {
                 <View className="h-[97px] w-[430px] flex-row space-x-[10] ml-[20px] overflow-scroll mt-[16]  ">
                     <View className="w-[100px] h-[97px] bg-[#ECECEC] border-[2px] rounded-[7px] border-dashed border-[#929292] justify-center items-center ">
                        <Image source={GalleryImg}/>
-                      <Text className="text-[10px] text-[#2F2F2F] mt-[3]">Upload Image</Text>
+                      <SmallText className="text-[10px] text-[#2F2F2F] mt-[3]">Upload Image</SmallText>
                     </View>
                   <ScrollView horizontal className="space-x-[10px] 1">
                      <View className="w-[100px] h-[97px] bg-[#ECECEC] border "></View>
@@ -48,7 +48,7 @@ const CreateNewProductScreen = ({navigation}) => {
                      </View>
 
                      <View className="mx-[20px] mt-[20px] h-[231px] justify-between flex-col ">
-                       <Text className="text-[12px] font-[500] leading-[14.52px] text-[#1E1E1E] opacity-80   ">Description</Text>
+                       <CustomText className="text-[12px] font-[500] leading-[14.52px] text-[#1E1E1E] opacity-80   ">Description</CustomText>
                            <TextInput 
                               multiline
                               numberOfLines={4}
@@ -58,7 +58,7 @@ const CreateNewProductScreen = ({navigation}) => {
                        </View>
 
                        <View className="flex-row items-center mt-[12px] mx-[20] ">
-                          <Text className="text-[#000000B2] text-[12px] leading-[14.52px] font-[500]  ">This product contains one or more physical goods</Text>
+                          <CustomText className="text-[#000000B2] text-[12px] leading-[14.52px] font-[500]  ">This product contains one or more physical goods</CustomText>
                            <View className="">
                               <ToggleSwitch />
                            </View>

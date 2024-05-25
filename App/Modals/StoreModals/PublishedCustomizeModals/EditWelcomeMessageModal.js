@@ -1,6 +1,8 @@
 import { View, Modal, Text, Pressable, TextInput, Keyboard } from "react-native";
 import { useState } from "react";
 
+import CustomText from "../../../Common/CustomText";
+import SmallText from "../../../Common/SmallText";
 import Button from "../../../Common/button";
 
 const EditWelcomeMessageModal = ({setIsOpenEditWelcomeMessageModal, isOpenEditWelcomeMessageModal }) => {
@@ -9,13 +11,14 @@ const EditWelcomeMessageModal = ({setIsOpenEditWelcomeMessageModal, isOpenEditWe
     return ( 
         <Modal visible={isOpenEditWelcomeMessageModal} onRequestClose={() => setIsOpenEditWelcomeMessageModal(!isOpenEditWelcomeMessageModal)} animationType="slide" transparent>
         <Pressable className="bg-[#0000004D] flex-1 justify-end" onPress={() => Keyboard.dismiss()}>
+        <Pressable className="flex-1 " onPress={()=> setIsOpenEditWelcomeMessageModal(!isOpenEditWelcomeMessageModal)}></Pressable>
               <View className="bg-white h-[391px] rounded-t-[20px] ">
                   <Pressable className="bg-[#CACACA] w-[63px] h-[4px] mt-[14] mx-auto rounded-[3px] "></Pressable>
                   <View className="mx-[20px] mt-[18]">
-                      <Text>Edit public store details</Text>
+                      <SmallText>Edit public store details</SmallText>
                   </View>
                   <View className="mx-[20px] mt-[22px] h-[172px] justify-between">
-                    <Text className="text-[#1E1E1E] text-[12px] leading-[#1E1E1E] ">Welcome message</Text>
+                    <SmallText className="text-[#1E1E1E] text-[12px] leading-[#1E1E1E] ">Welcome message</SmallText>
                     <TextInput  
                         className={`h-[150px] pt-[10] pl-[15] rounded-[7px] leading-[16.94px]  text-[14px] bg-[#F0EFF4] border-[#DDDCE6] border items-start    ${isFocused ? 'border-[#3BB855]':'border-[#DDDCE6]'}`}
                         placeholder="Your stores welcome message goes here"

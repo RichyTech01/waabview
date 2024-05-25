@@ -1,5 +1,6 @@
-import { TextInput, View, Text } from "react-native";
+import { TextInput, View } from "react-native";
 import { useState } from "react";
+import CustomText from "./CustomText";
 
 const Input = ({label, value, onChangeText, secureTextEntry, placeholder, }) => {
 
@@ -7,7 +8,7 @@ const Input = ({label, value, onChangeText, secureTextEntry, placeholder, }) => 
 
     return ( 
          <View className=" h-[72px] justify-between mx-[18px]">
-            <Text className="text-[12px] font-[500] leading-[14.52px] text-[#1E1E1E] opacity-80">{label}</Text>
+            <CustomText className="text-[12px] font-[500] leading-[14.52px] text-[#1E1E1E] opacity-80">{label}</CustomText>
             <TextInput 
                className={`border bg-[#F0EFF4] h-[50px] px-3 rounded-[7px]   ${isFocused ? 'border-[#3BB855]':'border-[#DDDCE6]'}`}
                placeholderTextColor={"#0000004D"}

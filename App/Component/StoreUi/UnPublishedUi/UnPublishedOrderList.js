@@ -1,9 +1,10 @@
-import { View, Text, Image,  } from "react-native";
+import { View,  Image,  } from "react-native";
 
+import CustomText from "../../../Common/CustomText";
 const UnPublishedOrderList = () => {
     return ( 
         <View className="p-8 justify-center items-center">
-            <Text>Order</Text>
+            <CustomText>Order</CustomText>
         </View>
      );
 }

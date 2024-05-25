@@ -1,32 +1,37 @@
 import { StatusBar } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native'; 
-import AuthNavigator from './App/Navigatiors/AuthNavigator';
-import TabBarNavigator from './App/Navigatiors/TabBarNavigator';
 import MainStackNavigator from './App/Navigatiors/MainStackNavigator';
+import AuthNavigator from './App/Navigatiors/AuthNavigator';
+import { useFonts } from 'expo-font';
+import * as SplashScreen from 'expo-splash-screen';
 
 
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
-
-const isLoggedIn = false 
-
-const Stack = createNativeStackNavigator();
+SplashScreen.preventAutoHideAsync()
 
 export default function App() {
 
 
-//   const [loaded] = useFonts({
-//     InterRegular: require("./App/Assets/Fonts/Inter/static/Inter-Regular.ttf"),
-//  });
+    const [fontLoaded] = useFonts({
+      'Inter-Medium': require("./App/Assets/Fonts/Inter/static/Inter-Medium.ttf"),
+      'Inter-Regular': require("./App/Assets/Fonts/Inter/static/Inter-Regular.ttf"),
+      'Inter-SemiBold': require("./App/Assets/Fonts/Inter/static/Inter-SemiBold.ttf"),
+    });
 
-// if (!loaded) {
-// return null;
-// }
 
+  if (!fontLoaded) {
+    return undefined;
+  }
+
+  let isloggedIn = false
 
   return (
-  <NavigationContainer>
-    <StatusBar barStyle={'dark-content'} backgroundColor={'#F7F7F7'} />
-       <MainStackNavigator />
+  <NavigationContainer >
+    <StatusBar barStyle={'dark-content'} backgroundColor={'white'} />
+    {isloggedIn ? (
+      <MainStackNavigator/>
+    ): (
+     <AuthNavigator/>
+    )}
     </NavigationContainer>
   );
 }

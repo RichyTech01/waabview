@@ -4,12 +4,11 @@
     "slug": "waabot-app",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "icon": "./App/Assets/Icons/icon (1).png",
     "splash": {
-      "image": "./assets/splash.png",
+      "image": "./App/Assets/Icons/splashScreen.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#000000"
     },
     "assetBundlePatterns": [
       "**/*"
@@ -19,15 +18,21 @@
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
-      }
+        "foregroundImage": "./App/Assets/Icons/adaptive-icon.png",
+        "backgroundColor": "#000000"
+      },
+      "package": "com.waabot"
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "."
     },
     "plugins": [
       "expo-font"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "77e72b80-2586-46d3-9fdd-1b19e412e260"
+      }
+    }
   }
 }

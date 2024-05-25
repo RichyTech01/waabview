@@ -4,7 +4,9 @@ module.exports = {
   theme: {
     extend: {
       fontFamily:{
-        Inter:["App/Assets/Fonts/Inter/static/Inter-Regular.ttf"]
+        Medium:"Inter-Medium",
+        Regular:"Inter-Regular",
+        SemiBold:"Inter-SemiBold"
       }
     },
   },

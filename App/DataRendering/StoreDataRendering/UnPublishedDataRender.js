@@ -1,13 +1,14 @@
-import { View, Text, Image, FlatList, Modal, Pressable, TouchableOpacity } from "react-native";
+import { View, Image, FlatList, Modal, Pressable, TouchableOpacity } from "react-native";
 import { useState } from "react";
 import { useNavigation } from "@react-navigation/native";
 
-
+import CustomText from "../../Common/CustomText";
+import SmallText from "../../Common/SmallText";
 import { UnpublishedData } from "../../Data/StoreData";
 
-const downArrow = require('../../Assets/DownArrow.png')
-const rigthArrow = require('../../Assets/Vector (9).png')
-const AddIcon = require('../../Assets/AddIcon.png')
+const downArrow = require('../../Assets/Icons/DownArrow.png')
+const rigthArrow = require('../../Assets/Icons/Vector (9).png')
+const AddIcon = require('../../Assets/Icons/AddIcon.png')
 
 
 const UnPublishedDataRender = () => {
@@ -25,9 +26,9 @@ const UnPublishedDataRender = () => {
            
         <View className="mt-[10]">
              <View className="flex-row items-center justify-between py-3">
-                 <Text>1 store</Text>
+                 <CustomText className="text-[14px] leading-[16.94px]">1 store</CustomText>
                  <Pressable onPress={OpenSortModal} className="flex-row justify-evenly items-center  bg-[#F1F1F1] rounded-[26px] w-[74px] h-[25px] ">
-                    <Text className="text-[12] leading-[14.52px] ">sort by</Text>
+                    <SmallText className="text-[12] leading-[14.52px] ">sort by</SmallText>
                     <Image source={downArrow}/>
                  </Pressable>
              </View>
@@ -40,11 +41,11 @@ const UnPublishedDataRender = () => {
                         <Pressable className="bg-[#FFFFFF] rounded-[7px] border-[#EFEFEF] h-[64px] mt-[10] p-2 flex-it " onPress={() => navigation.navigate('UnPublishedStoreD', {item})} >
                             <View className="flex-row items-center justify-between ">
                             <View className="h-[39px] justify-between w-[80%]">
-                                <Text>{item.name}</Text>
+                                <SmallText>{item.name}</SmallText>
                                 <View className="flex-row gap-4">
-                                <Text className="text-[12px] text-[#00000099] ">Products:<Text className="text-black">{item.products}</Text> </Text>
-                                    <Text className="text-[12px] text-[#00000099]  text-left">Orders:<Text className="text-black">{item.orders}</Text> </Text>
-                                    <Text className="text-[12px] text-[#00000099] text-left">Revenue:<Text className="text-black"> {item.Revenue}</Text> </Text>
+                                <SmallText className="text-[12px] text-[#00000099] ">Products:<SmallText className="text-black">{item.products}</SmallText> </SmallText>
+                                    <SmallText className="text-[12px] text-[#00000099]  text-left">Orders:<SmallText className="text-black">{item.orders}</SmallText> </SmallText>
+                                    <SmallText className="text-[12px] text-[#00000099] text-left">Revenue:<SmallText className="text-black"> {item.Revenue}</SmallText> </SmallText>
                                 </View>
                             </View>
                             <View className="w-[13%] items-end">
@@ -66,7 +67,7 @@ const UnPublishedDataRender = () => {
                             <View className="bg-white h-[391px] rounded-t-[20px] ">
                                 <Pressable onPress={() => setSortByModal(false)} className="bg-[#CACACA] w-[63px] h-[4px] mt-[12] mx-auto rounded-[3px] "></Pressable>
                                 <View className="mx-[20px] mt-[12]">
-                                    <Text>Sort by</Text>
+                                    <SmallText>Sort by</SmallText>
                                 </View>
                             </View>
                         </View>
