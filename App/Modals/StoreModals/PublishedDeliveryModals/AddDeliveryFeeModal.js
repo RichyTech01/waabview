@@ -16,8 +16,8 @@ const AddDeliveryFeeModal = ({isOpenModal, setIsOpenModal}) => {
                             <SmallText>Add custom delivery fee</SmallText>
                         </View>
                         <View className="mt-[22px] h-[164px] justify-between ">
-                          <Input label={"Location"}/>
-                            <Input label={"Price in (NGN)"}/>
+                          <Input label={"Location"} placeholder={"lagos Island"}/>
+                            <Input label={"Price in (NGN)"} placeholder={"2,500"}/>
                         </View>
                         <View>
                             <Button name={"Save"} onPress={() => setIsOpenModal(false)} />

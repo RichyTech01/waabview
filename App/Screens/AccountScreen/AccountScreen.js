@@ -15,7 +15,7 @@ const AccountScreen = () => {
             <View className="mt-[30px] #EFEFEF">
                 <View className="rounded-full bg-green-300 h-[80px] w-[80px] mx-auto "></View>
                 <View className="mx-auto mt-[15px] items-center ">
-                    <CustomText  className="font-[500] text-[16px] leading-[19.36px]  ">Temilade Abayomi</CustomText>
+                    <CustomText  className="font-[500] text-[16px] leading-[19.36px]  ">Bankole Ona ara </CustomText>
                     <SmallText  className="text-[#00000080] text-[12px] leading-[14.52px] ">Joined 12th May, 2024</SmallText>
                 </View>
 

@@ -21,7 +21,7 @@ const PublishedOrderDetails = () => {
                         <View className="h-[62px] w-[67px] rounded-[4px] bg-[#000000B2] "></View>
                         <View className="ml-[10px] h-[39px] justify-between">
                             <SmallText className="text-[#000000B2] text-[14px] leading-[16.94px]  ">Halfords luxury comfy sofa</SmallText>
-                            <CustomText className="font-[500] text-[14px] leading-[16.94px]  ">₦79,500.00</CustomText>
+                            <CustomText className=" text-[14px] leading-[16.94px]  ">₦79,500.00</CustomText>
                         </View>
                     </View>
 
@@ -29,7 +29,7 @@ const PublishedOrderDetails = () => {
                         <View className="h-[62px] w-[67px] rounded-[4px] bg-[#000000B2] "></View>
                         <View className="ml-[10px] h-[39px] justify-between">
                             <SmallText className="text-[#000000B2] text-[14px] leading-[16.94px]  ">Halfords luxury comfy sofa</SmallText>
-                            <CustomText className="font-[500] text-[14px] leading-[16.94px]  ">₦79,500.00</CustomText>
+                            <CustomText className=" text-[14px] leading-[16.94px]  ">₦79,500.00</CustomText>
                         </View>
                     </View>
                 </View>

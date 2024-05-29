@@ -1,4 +1,5 @@
 import { StatusBar } from 'react-native';
+import { useEffect } from 'react';
 import { NavigationContainer } from '@react-navigation/native'; 
 import MainStackNavigator from './App/Navigatiors/MainStackNavigator';
 import AuthNavigator from './App/Navigatiors/AuthNavigator';
@@ -17,16 +18,21 @@ export default function App() {
       'Inter-SemiBold': require("./App/Assets/Fonts/Inter/static/Inter-SemiBold.ttf"),
     });
 
-
+    useEffect(() => {
+      if (fontLoaded) {
+        SplashScreen.hideAsync();
+      }
+    })
+ 
   if (!fontLoaded) {
-    return undefined;
+    return null;
   }
 
   let isloggedIn = false
 
   return (
   <NavigationContainer >
-    <StatusBar barStyle={'dark-content'} backgroundColor={'white'} />
+    <StatusBar barStyle={'default'} backgroundColor={'white'} />
     {isloggedIn ? (
       <MainStackNavigator/>
     ): (

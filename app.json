@@ -4,7 +4,7 @@
     "slug": "waabot-app",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./App/Assets/Icons/icon (1).png",
+    "icon": "./App/Assets/Icons/Logo.png",
     "splash": {
       "image": "./App/Assets/Icons/splashScreen.png",
       "resizeMode": "contain",
@@ -27,7 +27,8 @@
       "favicon": "."
     },
     "plugins": [
-      "expo-font"
+      "expo-font",
+      "expo-image-picker"
     ],
     "extra": {
       "eas": {

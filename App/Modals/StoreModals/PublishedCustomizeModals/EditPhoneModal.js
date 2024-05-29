@@ -13,7 +13,7 @@ const EditPhoneModal = ({isOpenEditPhoneModal, setIsOpenEditPhoneModal}) => {
          <View className="bg-white h-[307px] rounded-t-[20px] ">
              <Pressable className="bg-[#CACACA] w-[63px] h-[4px] mt-[14] mx-auto rounded-[3px] "></Pressable>
              <View className="mx-[20px] mt-[38]">
-                 <SmallText>Edit store link</SmallText>
+                 <CustomText className="text-[16px] leading-[16px] ">Edit store link</CustomText>
              </View>
              <View className="mt-[22]">
                <Input 

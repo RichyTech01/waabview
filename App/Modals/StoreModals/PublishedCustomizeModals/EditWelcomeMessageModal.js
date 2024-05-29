@@ -15,10 +15,10 @@ const EditWelcomeMessageModal = ({setIsOpenEditWelcomeMessageModal, isOpenEditWe
               <View className="bg-white h-[391px] rounded-t-[20px] ">
                   <Pressable className="bg-[#CACACA] w-[63px] h-[4px] mt-[14] mx-auto rounded-[3px] "></Pressable>
                   <View className="mx-[20px] mt-[18]">
-                      <SmallText>Edit public store details</SmallText>
+                      <CustomText className="text-[16px] leading-[16px]">Edit public store details</CustomText>
                   </View>
                   <View className="mx-[20px] mt-[22px] h-[172px] justify-between">
-                    <SmallText className="text-[#1E1E1E] text-[12px] leading-[#1E1E1E] ">Welcome message</SmallText>
+                    <CustomText className="text-[#1E1E1E] text-[12px] leading-[#1E1E1E] ">Welcome message</CustomText>
                     <TextInput  
                         className={`h-[150px] pt-[10] pl-[15] rounded-[7px] leading-[16.94px]  text-[14px] bg-[#F0EFF4] border-[#DDDCE6] border items-start    ${isFocused ? 'border-[#3BB855]':'border-[#DDDCE6]'}`}
                         placeholder="Your stores welcome message goes here"

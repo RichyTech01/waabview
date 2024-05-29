@@ -9,7 +9,7 @@ const CreateAccountScreen = ({navigation}) => {
     
     return ( 
         <SafeAreaView className="flex-1 bg-[#F7F7F7]  ">
-            <KeyboardAvoidingView  behavior={Platform.OS === 'ios' ? 'padding' : 'height'} className="flex-1" > 
+            <KeyboardAvoidingView  behavior={"padding"} enabled className="flex-1" > 
             <View className="flex-1">
             <ScrollView className="">
             <View className={`flex-1 ${Platform.OS==='android' ? 'mt-[18px]':'mt-[12px]'}`} onPress={Keyboard.dismiss}>

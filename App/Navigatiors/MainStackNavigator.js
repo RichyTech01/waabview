@@ -15,7 +15,8 @@ import EditAccountScreen from "../Screens/AccountScreen/EditAccountScreen";
 import AccountOverviewScreen from "../Screens/AccountScreen/AccountOverviewScreen";
 import AccountNotificationsScreen from "../Screens/AccountScreen/AccountNotificationsScreen";
 import ConnectedChannels from "../Screens/AccountScreen/ConnectedChannels";
-import ChatScreen from "../Screens/ChatsScreen/ChatListScreen";
+import ChatScreen from "../Screens/ChatsScreen/ChatScreen";
+
 
 
 const Stack = createNativeStackNavigator();
@@ -39,7 +40,7 @@ const MainStackNavigator = () => {
             <Stack.Screen options={{headerShown:false}} name="EditAccountS" component={EditAccountScreen} />
             <Stack.Screen options={{headerShown:false}} name="AccountOverviewS" component={AccountOverviewScreen} />
             <Stack.Screen options={{headerShown:false}} name="AccountNotificationsS" component={AccountNotificationsScreen} />
-            <Stack.Screen options={{headerShown:false}} name="Chat" component={ChatScreen} />
+            <Stack.Screen options={{headerShown:false}} name="ChatS" component={ChatScreen}/>
             <Stack.Screen options={{headerShown:false}} name="ConnectedC" component={ConnectedChannels} />
         </Stack.Navigator>
      );
