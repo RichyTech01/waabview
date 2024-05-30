@@ -5,20 +5,19 @@ import SmallText from "../../Common/SmallText";
 const searchIcon = require('../../Assets/Icons/search (1).png')
 
 const chatList = [
-   { id: 1, name: 'Justin Welsh', lastMessage: 'Hi, I have a question about my recent order', unreadCount: 1, time: '2:11' },
-   { id: 2, name: 'Banky Welsh', lastMessage: 'Hi, I have a question about my recent order', unreadCount: 1, time: '2:11' },
-   { id: 3, name: 'Emmanuel Welsh', lastMessage: 'Hi, I have a question about my recent order', unreadCount: 1, time: '2:11' },
+   { id: 1, name: 'Justin Welsh', lastMessage: 'Hi, I have a question about my recent order', unreadCount: 220, time: '2:11' },
+   { id: 2, name: 'Banky Welsh', lastMessage: 'Hi, I have a question about my recent order', unreadCount: 0, time: '2:11' },
+   { id: 3, name: 'Emmanuel Welsh', lastMessage: 'Hi, I have a question about my recent order', unreadCount: 0, time: '2:11' },
    { id: 4, name: 'Lekan Welsh', lastMessage: 'Hi, I have a question about my recent order', unreadCount: 1, time: '2:11' },
-   { id: 5, name: 'Davido ola', lastMessage: 'Hi, I have a question about my recent order', unreadCount: 1, time: '2:11' },
+   { id: 5, name: 'Davido ola', lastMessage: 'Hi, I have a question about my recent order', unreadCount: 0, time: '2:11' },
    { id: 6, name: 'wizkid dayo', lastMessage: 'Hi, I have a question about my recent order', unreadCount: 1, time: '2:11' },
    { id: 7, name: 'Justin Welsh', lastMessage: 'Hi, I have a question about my recent order', unreadCount: 1, time: '2:11' },
    { id: 8, name: 'Justin Welsh', lastMessage: 'Hi, I have a question about my recent order', unreadCount: 1, time: '2:11' },
-   { id: 9, name: 'Justin Welsh', lastMessage: 'Hi, I have a question about my recent order', unreadCount: 1, time: '2:11' },
+   { id: 9, name: 'Justin Welsh', lastMessage: 'Hi, I have a question about my recent order', unreadCount: 0, time: '2:11' },
 ]
 
 
-const ChatScreen = ({navigation}) => {
-   const UnreadCount = 1;
+const ChatScreen = ({navigation, item}) => {
    
 
    const renderItem = ({item}) => (
@@ -32,13 +31,13 @@ const ChatScreen = ({navigation}) => {
                <View className="flex-row items-center justify-between py-6">
                   <View className="min-h-[35px] justify-between max-w-[90%]">
                      <SmallText className="text-[12px] leading-[14.52px] ">{item.name}</SmallText>
-                     <SmallText className="text-[12px] leading-[14.52px] text-[#000000E5] ">Hi, I have a question about my recent order</SmallText> 
+                     <SmallText className={`text-[12px] leading-[14.52px] ${item.unreadCount === 0 ? 'text-[#00000099]':'text-[#000000E5] '}`}>Hi, I have a question about my recent order</SmallText> 
                   </View>
                   <View className="justify-between  items-center h-[32px] ">
                      <SmallText className='text-[10px] text-[#00000080] leading-[12.1px] '>2:11</SmallText> 
-                     {UnreadCount > 0 && (
+                     {item.unreadCount > 0 && (
                          <View className="bg-[#3BB855] rounded-full h-[14px] w-[14px] items-center justify-center">
-                          <SmallText className="text-[8px] leading-[9.68px] text-white font-[500px] ">{UnreadCount === 0 ? '0':UnreadCount}</SmallText> 
+                          <SmallText className={`text-[8px] leading-[9.68px] text-white font-[500px] `}>{item.unreadCount === 0 ? '0':item.unreadCount}</SmallText> 
                        </View>
                      )}
                    
