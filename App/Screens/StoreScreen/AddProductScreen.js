@@ -1,4 +1,4 @@
-import { View, SafeAreaView, TouchableOpacity, Platform, Pressable } from "react-native";
+import { View, SafeAreaView, TouchableOpacity, Platform, Pressable, ScrollView } from "react-native";
 import Checkbox from "expo-checkbox";
 import { useState } from "react";
 
@@ -18,7 +18,7 @@ const AddProductScreen = ({navigation}) => {
             <View>
                 <Header label={"Add products to store"} />
             </View>
-
+            <ScrollView>
             <View className="border-b border-b-[#00000026] mx-[20px] mt-[25] py-4">
               <View className="flex-row items-center justify-between  ">
                 <View className="w-[74px] h-[74px] rounded-[7px] bg-green-300">
@@ -46,9 +46,9 @@ const AddProductScreen = ({navigation}) => {
             <View>
 
             </View>
+            </ScrollView>
 
-
-            <View className={` justify-end flex-1 mb-[20] `}>
+            <View className={` justify-end mb-[5%] `}>
                 <View className={` ${Platform.OS === "android" ? '': ']'}`}>
                    <Button name={'Add products to store'} onPress={() => navigation.navigate('UnPublishedStoreD')}/>
                 </View>

@@ -28,8 +28,6 @@ const CreateNewProductScreen = ({navigation}) => {
                     </View>
                   <ScrollView horizontal className="space-x-[10px] 1">
                      <View className="w-[100px] h-[97px] bg-[#ECECEC] border "></View>
-                     <View className="w-[100px] h-[97px] bg-[#beadad] border "></View>
-                     <View className="w-[100px] h-[97px] bg-[#ECECEC] border "></View>
                   </ScrollView> 
 
                 </View>
@@ -63,13 +61,12 @@ const CreateNewProductScreen = ({navigation}) => {
                               <ToggleSwitch />
                            </View>
                         </View>
-
-                        <View className="mt-[-10]">
-                           <Button name="Add new product" onPress={() => navigation.navigate('AddProductS')}/>
-                        </View>
                 </View>
                 </View>
                 </ScrollView>
+                <View className="justify-end flex-1">
+                     <Button name="Add new product" onPress={() => navigation.navigate('AddProductS')}/>
+                </View>
         </SafeAreaView>
         </KeyboardAvoidingView>
      );

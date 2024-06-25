@@ -5,7 +5,6 @@ import CreateAccountScreen from "../Screens/AuthScreen/CreateAccountScreen";
 import OnboardingScreen from "../Screens/OnboardingScreen/OnboardingScreen";
 import TermsAndCondition from "../Screens/AuthScreen/TermsAndCondition";
 import MainStackNavigator from "./MainStackNavigator";
-import ChatScreen from "../Screens/ChatsScreen/ChatScreen";
 
 const Stack = createNativeStackNavigator()
 
@@ -13,7 +12,6 @@ const Stack = createNativeStackNavigator()
 const AuthNavigator = () => {
     return ( 
         <Stack.Navigator >
-            {/* <Stack.Screen options={{headerShown:false }} name="ChatSc" component={ChatScreen}/> */}
             <Stack.Screen options={{headerShown:false }} name="OnboardingS" component={OnboardingScreen}/>
             <Stack.Screen options={{headerShown:false }} name="CreateAccount" component={CreateAccountScreen}/>
             <Stack.Screen options={{headerShown:false }} name="LogIn" component={LogIn}/>

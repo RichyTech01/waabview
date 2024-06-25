@@ -1,9 +1,11 @@
-import { View, Keyboard, Pressable, Modal } from "react-native";
+import { View, Keyboard, Pressable, Modal, TextInput } from "react-native";
 
 import CustomText from "../../../Common/CustomText";
 import Input from "../../../Common/TextInput";
 import SmallText from "../../../Common/SmallText";
 import Button from "../../../Common/button";
+import DropDownImg from '../.././../Assets/Svg/InputDropdownImg.svg'
+import CountryPicker from 'react-native'
 
 const EditPhoneModal = ({isOpenEditPhoneModal, setIsOpenEditPhoneModal}) => {
     return ( 
@@ -15,13 +17,21 @@ const EditPhoneModal = ({isOpenEditPhoneModal, setIsOpenEditPhoneModal}) => {
              <View className="mx-[20px] mt-[38]">
                  <CustomText className="text-[16px] leading-[16px] ">Edit store link</CustomText>
              </View>
-             <View className="mt-[22]">
-               <Input 
-                 label={"Phone number"}
-                 placeholder={""} 
-                 />
+
+             <View className="mx-[20] mt-[22] h-[72] justify-between">
+                <CustomText className="text-[12px] leading-[14.52px] text-[#1E1E1E] ">Phone number</CustomText>
+             <View className=" bg-[#F0EFF4] border border-[#DDDCE6] h-[50] rounded-[7px] flex-row items-center justify-betwee">
+                <View className="flex-row items-center w-[20%] justify-evenly ">
+                  <SmallText className="text-[#000000CC] text-[12px] leading-[14.52px] ">+234</SmallText>
+                   <DropDownImg />
+                </View>
+                <TextInput
+                  className="flex-1 border-l border-l-[#00000026] h-[31] w-[] pl-3"
+                  placeholder="9164633296"
+                  placeholderTextColor={"#000000CC"}
+                />
              </View>
-            
+             </View>
              <View>
                  <Button name={"Save"} onPress={() => setIsOpenEditPhoneModal(false)} />
              </View>

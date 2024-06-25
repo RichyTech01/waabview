@@ -1,4 +1,6 @@
 import { View, Pressable} from "react-native";
+
+
 import SmallText from "../../Common/SmallText";
 import { CommonActions } from "@react-navigation/native";
 import CustomText from "../../Common/CustomText";
@@ -25,7 +27,7 @@ const ChatHeader = ({navigation, name}) => {
             </View>
 
             <View className="w-[50%] items-end">
-            <View className="bg-[#FAFAFA] h-[30] rounded-full w-[30] justify-center items-center ">
+            <View className="bg-[#FAFAFA] h-[30] rounded-full w-[30] justify-center items-center">
                 <CallIcon />
             </View>
             </View>
