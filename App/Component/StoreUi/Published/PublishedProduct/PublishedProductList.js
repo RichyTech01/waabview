@@ -1,4 +1,4 @@
-import { View,  SafeAreaView, ScrollView, Pressable, ImageBackground, Image, Platform  } from "react-native";
+import { View,  SafeAreaView, ScrollView, Pressable, ImageBackground, Image, Platform, TouchableOpacity  } from "react-native";
 
 import CustomText from "../../../../Common/CustomText";
 import SmallText from "../../../../Common/SmallText";
@@ -11,6 +11,8 @@ const PublishedProductList = () => {
 
     const ProductImage = require('../../../../Assets/Icons/Rectangle 107.png')
     const Img = require('../../../../Assets/Icons/Group 4.png')
+    const AddIcon = require('../../../../Assets/Icons/AddIcon.png')
+
 
     return ( 
         <SafeAreaView className="h-screen ">
@@ -124,9 +126,14 @@ const PublishedProductList = () => {
                     <SmallText className="text-[#00000099] text-[12px] leading-[14.52px] ">5 in stock</SmallText>
                 </View>
             </View>
+
           </View>
+          
           </View>
           </ScrollView>
+          <TouchableOpacity  className="h-[50px] w-[50px] bg-[#3BB855] rounded-full absolute bottom-0 right-0 mb-[220] justify-center items-center mr-[20] border border-[#3BB855]" onPress={() => navigation.navigate('AddProductS')} >
+            <Image source={AddIcon} />
+        </TouchableOpacity>
           </SafeAreaView> 
      );
 }

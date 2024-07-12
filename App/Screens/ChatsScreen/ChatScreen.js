@@ -1,13 +1,11 @@
-import React, { useState, useCallback, useEffect, useRef } from 'react';
-import { View, SafeAreaView, StyleSheet } from 'react-native';
+import React, { useState, useCallback, useEffect, useRef, Platform, } from 'react';
+import { View, SafeAreaView, StyleSheet, KeyboardAvoidingView } from 'react-native';
 import { GiftedChat } from 'react-native-gifted-chat';
 import ChatHeader from '../../Component/ChatUi/ChatHeader';
 import SuggestionsModal from '../../Component/ChatUi/SuggestionsModal';
 import InputToolbar from '../../Component/ChatUi/InputToolbar';
 import MessageImage from '../../Component/ChatUi/MessageImage';
-import { Host } from 'react-native-portalize';
 import MessageBubble from '../../Component/ChatUi/MessageBubble';
-import { BlurView } from 'expo-blur';
 
 
 const suggestions = ['Nice hearing from you, share more details about your complaints here.', 'Suggestion 2', 'Suggestion 3'];
@@ -47,7 +45,7 @@ const ChatScreen = ({ navigation, route }) => {
     setMessages(previousMessages => [...previousMessages, ...newMessages]);
   }, []);
 
-  const handleLongPress = (context, message) => {
+  const handleLongPress = ( message) => {
     setSelectedMessageId(message._id);
   };
 
@@ -77,8 +75,7 @@ const ChatScreen = ({ navigation, route }) => {
   };
 
   return (
-    <Host className="flex-1">
-     
+    <View className="flex-1 ">
       <SafeAreaView className="flex-1 bg-white">
         <View className=' flex-1'>
           <View className='h-[6.7% border-b-[#EFEFEF] '>
@@ -86,12 +83,7 @@ const ChatScreen = ({ navigation, route }) => {
           </View>
          
           <View className=" bg-[#E9FBFF]  flex-1">
-              <BlurView 
-                className="absolute h-scree top-0 left-0 right-0 bottom-0 "
-                blurType="light"
-                blurAmount={3}
-                blurRadius={5}
-           />
+            
             <SuggestionsModal
               showSuggestions={showSuggestions}
               setShowSuggestions={setShowSuggestions}
@@ -116,11 +108,12 @@ const ChatScreen = ({ navigation, route }) => {
               inverted={false}
               renderMessageImage={(props) => <MessageImage {...props} />}
               renderMessage={renderMessage}
+              // bottomOffset={Platform.OS === 'ios' ? null : 6}
             />
           </View>
         </View>
       </SafeAreaView>
-    </Host>
+    </View>
   );
 };
 
@@ -131,8 +124,3 @@ const styles = StyleSheet.create({
 export default ChatScreen;
 
 
-// selectedMessageId
-{/* <PortalView
-selectedMessage={selectedMessageId}
-setSelectedMessage={setSelectedMessageId}
-/> */}

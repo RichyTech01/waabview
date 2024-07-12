@@ -1,8 +1,8 @@
 import { View, Text, TouchableOpacity, SafeAreaView,  Image, StatusBar  } from "react-native";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 import SmallText from "../../../Common/SmallText";
-
+import { useRoute } from "@react-navigation/native";
 import PublishedOrderList from "../../../Component/StoreUi/Published/PublishedOrder/PublishedOrderList";
 import PublishedProductList from "../../../Component/StoreUi/Published/PublishedProduct/PublishedProductList";
 import PublishedCustomizeList from "../../../Component/StoreUi/Published/PublishedCustomized/PublishedCustomizeList";
@@ -11,15 +11,25 @@ import PublishedDeliveryList from "../../../Component/StoreUi/Published/Publishe
 import Header from "../../../Common/Header";
 
 
-const PublishedStoreDetailsScreen = ({navigation}) => {
+const PublishedStoreDetailsScreen = () => {
 
-        const [selectedCategory, setSelectedCategory] = useState('Products');
+    const route = useRoute();
+    const initialCategory = route.params?.category || 'Products';
+
+
+      useEffect(() => {
+        if (route.params?.category) {
+          setSelectedCategory(route.params.category);
+        }
+      }, [route.params?.category]);
+    
+
+      const [selectedCategory, setSelectedCategory] = useState(initialCategory);
 
         const handleCategoryPress = (category) => {
             setSelectedCategory(category);
           };    
     
-        // const {item} = route.params;
     
         return ( 
             <SafeAreaView className="flex-1 bg-white mx-[]">
@@ -57,10 +67,10 @@ const PublishedStoreDetailsScreen = ({navigation}) => {
 
     
                 <View className="">
-                     {selectedCategory === 'Products' && <PublishedProductList /> }
-                     {selectedCategory === 'Orders' && <PublishedOrderList /> } 
-                     {selectedCategory === 'Delivery' && <PublishedDeliveryList /> } 
-                     {selectedCategory === 'Customize' && <PublishedCustomizeList /> } 
+                     {selectedCategory  === 'Products' && <PublishedProductList /> }
+                     {selectedCategory  === 'Orders' && <PublishedOrderList /> } 
+                     {selectedCategory  === 'Delivery' && <PublishedDeliveryList /> } 
+                     {selectedCategory  === 'Customize' && <PublishedCustomizeList /> } 
                     
                 </View>
                 

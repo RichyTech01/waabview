@@ -3,6 +3,7 @@ import { useNavigation } from "@react-navigation/native";
 
 import CustomText from "../../Common/CustomText";
 import SmallText from "../../Common/SmallText";
+import ProductImg from '../../Assets/Svg/ProductImg.svg'
 
 const RecentOrderData = [
     {id:1, name: 'John Davidson', amount: '₦675,000', date:'12th April, 2024', status: 'pending' },
@@ -11,6 +12,7 @@ const RecentOrderData = [
 ]
 
 const sideArrow = require('../../Assets/Icons/Vector (9).png')
+
 
 const RecentOrder = () => {
     const navigation = useNavigation();
@@ -25,7 +27,9 @@ const RecentOrder = () => {
                 return (
                     <Pressable key={item.id} className="border border-[#EFEFEF] rounded-[7px] h-[64px] bg-white flex-row items-center p-2 justify-between mt-[5]" onPress={() => navigation.navigate('PublishedOrderDetailsS')}>
                     <View className="flex-row items-center justify-between">
-                     <View className="w-[39] h-[39] bg-[#3BB855]"></View>
+                     <View className="w-[39] h-[39] ">
+                        <ProductImg/>
+                     </View>
 
                     <View className="ml-[10] h-[40px] justify-between max-w-[253px] w-[100%] "> 
                         <SmallText className="text-[14px] leading-[16.94px] ">{item.name}</SmallText>

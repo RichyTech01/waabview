@@ -1,7 +1,6 @@
 import React from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import { Bubble } from 'react-native-gifted-chat';
-import { BlurView } from 'expo-blur';
 
 const MessageBubble = (props) => {
   const { currentMessage, previousMessage, onLongPress, selectedMessageId } = props;
@@ -40,12 +39,7 @@ const MessageBubble = (props) => {
 
   return (
     <View>
-         {/* <BlurView 
-             className="absolute top-0 left-0 right-0 bottom-0 "
-             blurType="light"
-             blurAmount={3}
-             blurRadius={5}
-           /> */}
+       
        {showDateHeader && (
         <View style={{ alignItems: 'center', marginVertical: 10 }}>
           <Text style={{ color: '#00000080', fontSize: 10, lineHeight: 12.1 }}>{formatDateHeader(currentDate)}</Text>
@@ -86,7 +80,7 @@ const MessageBubble = (props) => {
             {...props}
             wrapperStyle={{
               right: {
-                backgroundColor: isSelected ? "blue" : "#C8F8D2",
+                backgroundColor: "#C8F8D2",
                 marginRight: 20,
                 marginVertical:5,
                 borderBottomRightRadius:0,
@@ -95,7 +89,8 @@ const MessageBubble = (props) => {
                 borderBottomLeftRadius:10,
               },
               left: {
-                backgroundColor: isSelected ? "#FFDDC1" : "white",
+                backgroundColor:'#FFFFFF',
+                // backgroundColor: isSelected ? "#FFDDC1" : "white",
                 borderWidth: 1,
                 borderColor: '#EFEFEF',
                 marginLeft: 20,

@@ -17,19 +17,29 @@ const CreateAccountScreen = ({navigation}) => {
     const [isRegistering, setIsRegistering] = useState(false);
 
 
-    const handleRegister = async (email, fullName, password) => {
-       setIsRegistering(true)
+    const handleRegister = async () => {
+      setIsRegistering(true);
     
       try {
-        const response = await ApiRegister({ email, firstname: fullName.split(' ')[0], lastname: fullName.split(' ')[1], password });
+        const [firstname, ...lastnameParts] = fullName.split(' ');
+        const lastname = lastnameParts.join(' ');
+
+        if (!lastname) {
+          throw new WaabotError('Full name must include a last name');
+        }
+    
+        const response = await ApiRegister({ email, firstname, lastname, password });
         console.log('User registered successfully:', response);
+        Alert.alert('User registered successfully')
+        {response && navigation.navigate('LogIn')}
+        
       } catch (error) {
-        console.error('Error registering user:', error.message);  
-        setError(error.message)
-        throw new WaabotError(error.message)
+        console.error('Error registering user:', error.message);
+        Alert.alert(error.message);
+        throw new WaabotError(error.message);
       } finally {
-        isRegistering(false);
-   }
+        setIsRegistering(false);
+      }
     };
 
       

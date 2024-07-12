@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Image } from 'react-native';
 
 const MessageImage = (props) => {
-    const { currentMessage } = props;
+    const {currentMessage} = props;
     return (
       <View >
         <Image

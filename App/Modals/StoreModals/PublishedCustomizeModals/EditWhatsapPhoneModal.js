@@ -1,4 +1,4 @@
-import { View, Keyboard, Pressable, Modal, TextInput } from "react-native";
+import { View, Keyboard, Pressable, Modal, TextInput, KeyboardAvoidingView, Platform } from "react-native";
 
 import CustomText from "../../../Common/CustomText";
 import Button from "../../../Common/button";
@@ -10,6 +10,8 @@ const EditWhatsapPhoneModal = ({isOpenEditWhatsapModal, setIsOpenEditWhatsapModa
         <Modal transparent animationType="slide" visible={isOpenEditWhatsapModal} onRequestClose={() => setIsOpenEditWhatsapModal(!isOpenEditWhatsapModal)}>
         <Pressable className="bg-[#0000004D] flex-1 justify-end" onPress={() => Keyboard.dismiss()}>
         <Pressable className="flex-1 " onPress={()=> setIsOpenEditWhatsapModal(!isOpenEditWhatsapModal)}></Pressable>
+        <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding': 'height'}>
+
          <View className="bg-white h-[307px] rounded-t-[20px] ">
              <Pressable className="bg-[#CACACA] w-[63px] h-[4px] mt-[14] mx-auto rounded-[3px] "></Pressable>
              <View className="mx-[20px] mt-[38]">
@@ -24,7 +26,7 @@ const EditWhatsapPhoneModal = ({isOpenEditWhatsapModal, setIsOpenEditWhatsapModa
                    <DropDownImg />
                 </View>
                 <TextInput
-                  className="flex-1 border-l border-l-[#00000026] h-[31] w-[] pl-3"
+                  className="flex-1 border-l border-l-[#00000026] h-[31] pl-3"
                   placeholder="9164633296"
                   placeholderTextColor={"#000000CC"}
                 />
@@ -35,6 +37,7 @@ const EditWhatsapPhoneModal = ({isOpenEditWhatsapModal, setIsOpenEditWhatsapModa
                  <Button name={"Save"} onPress={() => setIsOpenEditWhatsapModal(false)} />
              </View>
          </View>
+         </KeyboardAvoidingView>
          </Pressable>
       </Modal> 
      );

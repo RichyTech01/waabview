@@ -1,20 +1,17 @@
-import { View, SafeAreaView, Pressable, TouchableOpacity, Image, ImageBackground, ScrollView, FlatList } from "react-native";
+import { View, SafeAreaView, Pressable, TouchableOpacity, Image,  } from "react-native";
 import { useState } from "react";
 
 
 import CustomText from "../../../Common/CustomText";
 import SmallText from "../../../Common/SmallText";
 import Header from "../../../Common/Header";
-import UnPublishedProductList from "../../../Component/StoreUi/UnPublishedUi/UnPublishedProductList";
-import UnPublishedOrderList from "../../../Component/StoreUi/UnPublishedUi/UnPublishedOrderList";
-import UnpublishedDeliveryList from "../../../Component/StoreUi/UnPublishedUi/UnpublishedDeliveryList";
-import UnPublishedCustomize from "../../../Component/StoreUi/UnPublishedUi/UnPublishedCustomize";
-
+import PublishedProductList from "../../../Component/StoreUi/Published/PublishedProduct/PublishedProductList";
+import PublishedCustomizeList from "../../../Component/StoreUi/Published/PublishedCustomized/PublishedCustomizeList";
+import PublishedOrderList from "../../../Component/StoreUi/Published/PublishedOrder/PublishedOrderList";
+import PublishedDeliveryList from "../../../Component/StoreUi/Published/PublishedDelivery/PublishedDeliveryList";
 
 
 const AddIcon = require('../../../Assets/Icons/AddIcon.png')
-const ProductImage = require('../../../Assets/Icons/Rectangle 107.png')
-const Img = require('../../../Assets/Icons/Group 4.png')
 
 
 const StoreDetailsScreen = ({navigation,}) => {
@@ -58,17 +55,19 @@ const StoreDetailsScreen = ({navigation,}) => {
             </View>
 
             <View className="">
-                {selectedCategory === 'Products' && <UnPublishedProductList /> }
+            {selectedCategory  === 'Products' && <PublishedProductList /> }
+                     {selectedCategory  === 'Orders' && <PublishedOrderList /> } 
+                     {selectedCategory  === 'Delivery' && <PublishedDeliveryList /> } 
+                     {selectedCategory  === 'Customize' && <PublishedCustomizeList /> } 
+                {/* {selectedCategory === 'Products' && <UnPublishedProductList /> }
                 {selectedCategory === 'Orders' && <UnPublishedOrderList /> }
                 {selectedCategory === 'Delivery' && <UnpublishedDeliveryList /> }
-                {selectedCategory === 'Customize' && <UnPublishedCustomize /> }
+                {selectedCategory === 'Customize' && <UnPublishedCustomize /> } */}
                 
             </View>
 
 
-        <TouchableOpacity  className="h-[50px] w-[50px] bg-[#3BB855] rounded-full absolute bottom-0 right-0 mb-[70] justify-center items-center mr-[20] border border-[#3BB855]" onPress={() => navigation.navigate('AddProductS')} >
-            <Image source={AddIcon} />
-        </TouchableOpacity>
+       
 
         </SafeAreaView>
      );

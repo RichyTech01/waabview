@@ -1,4 +1,4 @@
-import { View, SafeAreaView, Platform, Image, TextInput, StatusBar, KeyboardAvoidingView, Keyboard, Pressable } from "react-native";
+import { View, SafeAreaView, Platform, Image, TextInput,Pressable, StatusBar, KeyboardAvoidingView, Keyboard, } from "react-native";
 import { useState } from "react";
 import { CommonActions } from "@react-navigation/native";
 
@@ -26,10 +26,10 @@ const CreateStoreScreen = ({navigation}) => {
 
 
     return ( 
-        <SafeAreaView className='flex-1 bg-white '>
-        <KeyboardAvoidingView className="flex-1" behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
+        <SafeAreaView className='flex-1 bg-white ' >
+        <KeyboardAvoidingView className="flex-1"  behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
         <StatusBar backgroundColor={"white"}/>
-        <View className="  flex-1" onpress={Keyboard.dismiss}>
+        <Pressable className="  flex-1" onPress={Keyboard.dismiss}>
            <Header
             label='New Store'
             onPress={() => navigation.dispatch(CommonActions.goBack())}
@@ -58,6 +58,7 @@ const CreateStoreScreen = ({navigation}) => {
                         onFocus={() => setIsFocused(true)}
                         editable={false}
                         onPressIn={handleShowCurrencies}
+                        placeholderTextColor={'#0000004D'}
                     />
                     <Image className="absolute right-0 mr-[10px] " source={DownArrow} />
                 </View>
@@ -94,7 +95,7 @@ const CreateStoreScreen = ({navigation}) => {
            <CustomText onpress={() => navigation.dispatch(CommonActions.goBack())} className="text-[#3BB855] text-[12px] font-[500] leading-[14.52px] mt-[40]">View store</CustomText>
         </View>
         )}
-        </View>
+        </Pressable>
 
         </KeyboardAvoidingView>
     </SafeAreaView>

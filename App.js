@@ -5,14 +5,14 @@ import MainStackNavigator from './App/Navigatiors/MainStackNavigator';
 import AuthNavigator from './App/Navigatiors/AuthNavigator';
 import { useFonts } from 'expo-font';
 import * as SplashScreen from 'expo-splash-screen';
-import AsyncStorage from "@react-native-async-storage/async-storage";
-
+import { getItem } from './App/Utils/Storage';
 
 
 SplashScreen.preventAutoHideAsync()
 
 export default App = () => {
-  const [isAuthenticated, setIsAuthenticated] = useState(null);
+
+    const [isAuthenticated, setIsAuthenticated] = useState(false)
 
 
     const [fontLoaded] = useFonts({
@@ -21,40 +21,30 @@ export default App = () => {
       'Inter-SemiBold': require("./App/Assets/Fonts/Inter/static/Inter-SemiBold.ttf"),
     });
 
-    useEffect(() => {
-      const checkAuthStatus = async () => {
-        try {
-          const storedToken = await AsyncStorage.getItem('authToken');
-          setIsAuthenticated(!!storedToken);
-        } catch (error) {
-          console.error('Error checking auth status', error);
-          setIsAuthenticated(false);
-        }
-      };
-  
-      checkAuthStatus();
-    }, []);
   
     useEffect(() => {
       if (fontLoaded) {
         SplashScreen.hideAsync();
       }
     }, [fontLoaded]);
-  
-    if (!fontLoaded || isAuthenticated === null) {
-      return null;
-    }
 
+
+    useEffect(() => {
+      const checkAuthStatus = async () => {
+        const accessToken = await getItem('accessToken');
+        if (accessToken) {
+          setIsAuthenticated(true);
+        }
+      };
+  
+      checkAuthStatus();
+    }, []);
 
   return (
-  <NavigationContainer >
-    <StatusBar barStyle={'default'} backgroundColor={'white'} />
-    {isAuthenticated ? (
-      <MainStackNavigator/>
-    ): (
-     <AuthNavigator/>
-    )}
-    </NavigationContainer>
+    <NavigationContainer >
+       <StatusBar barStyle={'default'} backgroundColor={'white'} />
+       {isAuthenticated ? <MainStackNavigator /> : <AuthNavigator />}
+       </NavigationContainer>
   );
 }
 

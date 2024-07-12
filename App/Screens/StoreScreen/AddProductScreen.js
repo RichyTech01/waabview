@@ -50,7 +50,7 @@ const AddProductScreen = ({navigation}) => {
 
             <View className={` justify-end mb-[5%] `}>
                 <View className={` ${Platform.OS === "android" ? '': ']'}`}>
-                   <Button name={'Add products to store'} onPress={() => navigation.navigate('UnPublishedStoreD')}/>
+                   <Button name={'Add products to store'} onPress={() => navigation.navigate('PublishedStoreDetailsS', {category:'Products'})}/>
                 </View>
                 <TouchableOpacity onPress={() => navigation.navigate('CreateNewProductS')}  className="h-[50px] border rounded-[10px] mx-[20px] justify-center items-center border-[#3BB855] mt-[12px]" >
                     <CustomText className="text-[#3BB855] text-[14px] font-[500] leading-[16.94px] ">Add new product</CustomText>

@@ -50,6 +50,7 @@ const PublishedCustomizeList = () => {
     return ( 
         <ScrollView className="mx-[20px] mt-[12px] " showsVerticalScrollIndicator={false}>
          <View className="pb-[30]">
+
          <PreviewStoreFront />
 
           <View className="my-[25] bg-[#E4E4E4] h-[50px] rounded-[7px]  ">

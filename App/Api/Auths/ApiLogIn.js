@@ -1,6 +1,6 @@
 import WaabotError from '../../Errors/WaabotError';
 import axiosInstance from '../Api';
-import { setItem } from '../../Utils/Storage';
+import { storeTokens } from '../../Utils/Storage';
 
 
 const ApiLogin = async ({ email, password }) => {
@@ -10,16 +10,24 @@ const ApiLogin = async ({ email, password }) => {
       password,
     });
 
-    const {accessToken, refreshToken } = response.data; 
+    console.log('Response Data:', response);
 
+    const { accessToken, refreshToken } = response;
 
-    await setItem('accessToken', accessToken);
-    await setItem('refreshToken', refreshToken);
+    await storeTokens( accessToken, refreshToken);
 
-    return response.data;
+    return response;
+
   } catch (error) {
-    console.error('Login error:', error);
-    throw new WaabotError('Login failed');
+    let errorMessage = 'Login failed';
+
+    if (error.response) {
+      console.error('Error Response:', error.response.data); 
+    } else {
+      console.error('Error:', error.message); 
+    }
+
+    throw new WaabotError(errorMessage);
   }
 };
 

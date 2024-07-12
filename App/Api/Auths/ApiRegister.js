@@ -3,7 +3,6 @@ import axiosInstance from '../Api';
 
 const ApiRegister = async ({ email, firstname, lastname, password }) => {
   try {
-    console.log('Sending registration request:', { email, firstname, lastname, password });
     const response = await axiosInstance.post('/users', {
       email,
       firstname,

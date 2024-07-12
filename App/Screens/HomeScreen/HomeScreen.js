@@ -1,12 +1,13 @@
-import { View, SafeAreaView,  Platform, ScrollView, Image, StatusBar, TouchableOpacity } from "react-native";
-import WaabotLogo from '../../Assets/Svg/WaabotLogo.svg'
-import { useState } from "react";
-import { Text } from "react-native";
+import { View, SafeAreaView,  Platform, ScrollView, Image, StatusBar, TouchableOpacity, Pressable } from "react-native";
 
+import { useState } from "react";
+
+import WaabotLogo from '../../Assets/Svg/WaabotLogo.svg'
 import CustomText from "../../Common/CustomText";
 import SmallText from "../../Common/SmallText";
 import RecentOrder from "../../Component/HomeUi/RecentOrder";
 import PopularProducts from "../../Component/HomeUi/PopularProducts";
+import AccoundOverView from "../../Modals/HomescrenModal/AccoundOverView";
 
 const NotificationLogo = require('../../Assets/Icons/NotificationImg.png')
 const sideArrow = require('../../Assets/Icons/Vector (9).png')
@@ -16,6 +17,11 @@ const PercentArrowUp = require('../../Assets/Icons/ArrowUp.png')
 
 
 const HomeScreen = ({navigation}) => {
+    const [overViewModal, setOverViewModal] = useState(false)
+
+    const handleOpenModal = () => {
+        setOverViewModal(!overViewModal)
+    }
   
     return ( 
         <SafeAreaView className="bg-[#F7F7F7] flex-1 ">
@@ -40,10 +46,10 @@ const HomeScreen = ({navigation}) => {
                     <View className="bg-white h-[186px] rounded-[10px] mx-[19px] mt-[2px] border border-[#EFEFEF] p-3">
                         <View className="flex-row justify-between ">
                              <CustomText className="text-[16px] leading-[19.36px] ">Overview</CustomText>
-                            <View className="bg-[#F5F5F5] w-[79px] h-[22px] rounded-[5px] justify-evenly items-center flex-row ">
+                            <Pressable onPress={handleOpenModal} className="bg-[#F5F5F5] w-[79px] h-[22px] rounded-[5px] justify-evenly items-center flex-row ">
                               <SmallText className="text-[#000000B2] text-[10px] leading-[12.1px] ">This Month</SmallText>
                               <Image source={downArrow}/>
-                            </View>
+                            </Pressable >
                         </View>
                         <View className="mt-[24px] h-[39px] justify-between">
                             <SmallText className="text-[#00000099] text-[11px] font-[400] ">Revenue</SmallText>
@@ -72,10 +78,10 @@ const HomeScreen = ({navigation}) => {
                     <View className="min-h-[246px] ">
                         <View className="mt-[20px] mx-[19px] flex-row justify-between ">
                             <CustomText className="text-[16px] font-[500] ">Recent Orders</CustomText>
-                            <View className="flex-row items-center w-[52.5px] justify-between ">
+                            <Pressable onPress={() => navigation.navigate('PublishedStoreDetailsS', {category:"Orders"})} className="flex-row items-center w-[52.5px] justify-between ">
                               <SmallText className="text-[12px] leading-[14.52px]  ">See all</SmallText>
                               <Image source={sideArrow}/>
-                            </View>                        
+                            </Pressable>                        
                             </View>
 
                         <View className="mt-[10px] mx-[19px] ">
@@ -86,10 +92,10 @@ const HomeScreen = ({navigation}) => {
                     <View className="min-h-[300px] mx-[19px]">
                     <View className="mt-[20px] flex-row justify-between  ">
                             <CustomText className="text-[16px] font-[500] ">Popular products</CustomText>
-                            <View className="flex-row items-center w-[52.5px] justify-between ">
+                            <Pressable onPress={() => navigation.navigate('PublishedStoreDetailsS', {category:'Products'})} className="flex-row items-center w-[52.5px] justify-between ">
                               <SmallText className="text-[12px] leading-[14.52px]  ">See all</SmallText>
                               <Image source={sideArrow}/>
-                            </View>
+                            </Pressable>
                         </View>
                         
                         <PopularProducts/>
@@ -104,6 +110,12 @@ const HomeScreen = ({navigation}) => {
                 openNotification={openNotification}
               />
         )} */}
+        {overViewModal && (
+           <AccoundOverView
+             setOverViewModal={setOverViewModal}
+             overViewModal={overViewModal}
+           />
+        )}
         </SafeAreaView>
      );
 }

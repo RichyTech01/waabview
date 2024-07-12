@@ -7,6 +7,7 @@ import ToggleSwitch from "../../Common/Switch";
 import Input from "../../Common/TextInput";
 import Header from "../../Common/Header";
 import Button from "../../Common/button";
+import PickProductImg from "../../Helper/PickProductImg";
 
 
 const GalleryImg = require('../../Assets/Icons/gallery 1.png')
@@ -18,19 +19,13 @@ const CreateNewProductScreen = ({navigation}) => {
     return ( 
         <KeyboardAvoidingView className="flex-1" onPointerCancel={Keyboard.dismiss} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
         <SafeAreaView className="flex-1 bg-white ">
-         <ScrollView >
-            <View >
-            <Header label={'New product'} />
-                <View className="h-[97px] w-[430px] flex-row space-x-[10] ml-[20px] overflow-scroll mt-[16]  ">
-                    <View className="w-[100px] h-[97px] bg-[#ECECEC] border-[2px] rounded-[7px] border-dashed border-[#929292] justify-center items-center ">
-                       <Image source={GalleryImg}/>
-                      <SmallText className="text-[10px] text-[#2F2F2F] mt-[3]">Upload Image</SmallText>
-                    </View>
-                  <ScrollView horizontal className="space-x-[10px] 1">
-                     <View className="w-[100px] h-[97px] bg-[#ECECEC] border "></View>
-                  </ScrollView> 
 
-                </View>
+         <Header label={'New product'} />
+
+         <ScrollView className="pt-3">
+            <View >
+               
+                  <PickProductImg/>
 
                 <View className=" mt-[20px]">
                      <View >
@@ -64,6 +59,7 @@ const CreateNewProductScreen = ({navigation}) => {
                 </View>
                 </View>
                 </ScrollView>
+                
                 <View className="justify-end flex-1">
                      <Button name="Add new product" onPress={() => navigation.navigate('AddProductS')}/>
                 </View>

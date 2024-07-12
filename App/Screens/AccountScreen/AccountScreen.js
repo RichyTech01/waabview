@@ -6,7 +6,10 @@ import AccountOptionsUi from "../../Component/AccountUi/AccountOptionsUi";
 
 
 
-const AccountScreen = () => {
+
+const AccountScreen = (navigation) => {
+
+   
     return ( 
         <SafeAreaView className="x bg-white flex-1">
             <ScrollView>
@@ -39,7 +42,6 @@ const AccountScreen = () => {
                 </View>
             </View>
             </View>
-
             </ScrollView>
         </SafeAreaView>
      );

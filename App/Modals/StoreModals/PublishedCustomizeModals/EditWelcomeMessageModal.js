@@ -1,4 +1,4 @@
-import { View, Modal, Text, Pressable, TextInput, Keyboard } from "react-native";
+import { View, Modal, Pressable, TextInput, Keyboard, KeyboardAvoidingView, Platform } from "react-native";
 import { useState } from "react";
 
 import CustomText from "../../../Common/CustomText";
@@ -12,6 +12,7 @@ const EditWelcomeMessageModal = ({setIsOpenEditWelcomeMessageModal, isOpenEditWe
         <Modal visible={isOpenEditWelcomeMessageModal} onRequestClose={() => setIsOpenEditWelcomeMessageModal(!isOpenEditWelcomeMessageModal)} animationType="slide" transparent>
         <Pressable className="bg-[#0000004D] flex-1 justify-end" onPress={() => Keyboard.dismiss()}>
         <Pressable className="flex-1 " onPress={()=> setIsOpenEditWelcomeMessageModal(!isOpenEditWelcomeMessageModal)}></Pressable>
+        <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding': 'height'}>
               <View className="bg-white h-[391px] rounded-t-[20px] ">
                   <Pressable className="bg-[#CACACA] w-[63px] h-[4px] mt-[14] mx-auto rounded-[3px] "></Pressable>
                   <View className="mx-[20px] mt-[18]">
@@ -34,6 +35,7 @@ const EditWelcomeMessageModal = ({setIsOpenEditWelcomeMessageModal, isOpenEditWe
                       <Button name={"Save"} onPress={() => setIsOpenEditWelcomeMessageModal(false)} />
                   </View>
               </View>
+              </KeyboardAvoidingView>
        </Pressable>
   </Modal>
      );

@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, TouchableOpacity, TextInput, Text } from 'react-native';
+import { View, TouchableOpacity, TextInput, Text, KeyboardAvoidingView, Platform } from 'react-native';
 import ImgPicker from '../../Assets/Svg/ChatPickImg.svg';
 import * as ImagePicker from 'expo-image-picker';
 
@@ -49,7 +49,8 @@ const InputToolbar = ({ text, setText, onSend, handleTextChange }) => {
     };
   
     return (
-        <View className="bg-white justify-cente flex-1">
+      <KeyboardAvoidingView behavior={'padding'} >
+        <View className="bg-white justify-center-">
         <View className="flex-row items-center justify-between mx-[20] space-x-[2%] h-[69]">
           <View className="w-[12%]">
             <TouchableOpacity onPress={pickImage} className="bg-[#F0EFF4] rounded-full justify-center items-center border-[#DDDCE6] border w-[40] h-[40]">
@@ -71,7 +72,10 @@ const InputToolbar = ({ text, setText, onSend, handleTextChange }) => {
           </View>
         </View>
         </View>
+     </KeyboardAvoidingView>
     );
   };
   
   export default InputToolbar;
+
+  

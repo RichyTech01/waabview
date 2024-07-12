@@ -2,8 +2,11 @@ import { View, Image, Pressable } from "react-native";
 
 import CustomText from "../../Common/CustomText";
 import SmallText from "../../Common/SmallText";
-
+import WaabotError from "../../Errors/WaabotError";
 import { useNavigation } from "@react-navigation/native";
+import ApiLogout from "../../Api/Auths/ApiLogout"
+import { clearTokens } from "../../Utils/Storage";
+
 
 const SettingsImg = require('../../Assets/Icons/settingsIcon.png')
 const arrowRight = require('../../Assets/Icons/Vector (9).png')
@@ -15,6 +18,19 @@ const OverviewImg = require('../../Assets/Icons/OverView.png')
 const AccountOptionsUi = () => {
 
     const navigation = useNavigation();
+
+    const handleLogout = async () => {
+      try {
+          const response = await clearTokens()
+         {response && navigation.navigate('LogIn')}
+         if (!response) {
+            console.log('error')
+         }
+      } catch (error) {
+          console.log(error.message)
+             throw new WaabotError(error.message)
+      }
+  }
 
     return ( 
         <View className="mt-[40] ">
@@ -97,7 +113,7 @@ const AccountOptionsUi = () => {
                    </View>
                 </Pressable>
 
-                <Pressable className="flex-row items-center justify-between ">
+                <Pressable className="flex-row items-center justify-between " onPress={clearTokens}>
                      <View className="w-[11%] h-[62.75px] justify-center ">
                         <View className="bg-[#FF000033] rounded-full w-[30px] h-[30px] justify-center items-center ">
                           <Image source={LogoutImg} />

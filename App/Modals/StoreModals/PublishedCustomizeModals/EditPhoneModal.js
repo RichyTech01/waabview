@@ -1,17 +1,16 @@
-import { View, Keyboard, Pressable, Modal, TextInput } from "react-native";
+import { View, Keyboard, Pressable, Modal, TextInput, KeyboardAvoidingView, Platform } from "react-native";
 
 import CustomText from "../../../Common/CustomText";
-import Input from "../../../Common/TextInput";
 import SmallText from "../../../Common/SmallText";
 import Button from "../../../Common/button";
 import DropDownImg from '../.././../Assets/Svg/InputDropdownImg.svg'
-import CountryPicker from 'react-native'
 
 const EditPhoneModal = ({isOpenEditPhoneModal, setIsOpenEditPhoneModal}) => {
     return ( 
         <Modal transparent animationType="slide" visible={isOpenEditPhoneModal} onRequestClose={() => setIsOpenEditPhoneModal(!isOpenEditPhoneModal)}>
         <Pressable className="bg-[#0000004D] flex-1 justify-end" onPress={() => Keyboard.dismiss()}>
         <Pressable className="flex-1 " onPress={()=> setIsOpenEditPhoneModal(!isOpenEditPhoneModal)}></Pressable>
+        <KeyboardAvoidingView behavior={Platform.OS === 'ios'? 'padding': 'height'}>
          <View className="bg-white h-[307px] rounded-t-[20px] ">
              <Pressable className="bg-[#CACACA] w-[63px] h-[4px] mt-[14] mx-auto rounded-[3px] "></Pressable>
              <View className="mx-[20px] mt-[38]">
@@ -36,6 +35,7 @@ const EditPhoneModal = ({isOpenEditPhoneModal, setIsOpenEditPhoneModal}) => {
                  <Button name={"Save"} onPress={() => setIsOpenEditPhoneModal(false)} />
              </View>
          </View>
+         </KeyboardAvoidingView>
          </Pressable>
    </Modal>
      );
