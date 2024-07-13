@@ -97,7 +97,9 @@ const AccountOptionsUi = () => {
                    </View>
                 </Pressable>
 
-                <Pressable className="flex-row items-center justify-between ">
+                <Pressable className="flex-row items-center justify-between" onPress={() => {
+                  navigation.navigate('LogIn')
+                }}>
                      <View className="w-[11%] h-[62.75px] justify-center ">
                         <View className="bg-[#FF000033] rounded-full w-[30px] h-[30px] justify-center items-center ">
                           <Image source={LogoutImg} />

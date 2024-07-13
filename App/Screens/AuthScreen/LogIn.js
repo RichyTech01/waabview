@@ -11,8 +11,8 @@ import Button from "../../Common/button";
 
 const LogIn = ({navigation}) => {
 
-    const [email, setEmail] = useState('');
-    const [password, setPassword] = useState('');
+    const [email, setEmail] = useState('mrbarnk1@gmail.com');
+    const [password, setPassword] = useState('Password123');
     const [error, setError] = useState('');
     const [isLoggingIn, setIsLoggingIn] = useState(false);
 
@@ -23,7 +23,7 @@ const LogIn = ({navigation}) => {
 
         try {
             const response = await ApiLogIn({ email, password });
-            Alert.alert('Logged in Successfully');
+            // Alert.alert('Logged in Successfully');
             if (response) {
                 navigation.reset({
                     index: 0,

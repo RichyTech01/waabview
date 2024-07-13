@@ -11,7 +11,7 @@ import Input from "../../Common/TextInput";
 
 const CreateStoreScreen = ({navigation}) => {
 
-    const storeCreatedSuccess = require('../../Assets/Icons/🎉.png')
+    const storeCreatedSuccess = require('../../Assets/Icons/flowericon.png')
     const DownArrow = require('../../Assets/Icons/DownArrow.png')
  
     

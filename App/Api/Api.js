@@ -1,27 +1,38 @@
-import axios from 'axios';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import axios from "axios";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
-const baseURL = 'https://api.waabot.com/api/v1'; 
+const baseURL = "https://v2.waabot.com/api/v2";
 
 const axiosInstance = axios.create({
   baseURL,
   timeout: 10000,
   headers: {
-    'Content-Type': 'application/json',
+    "Content-Type": "application/json",
   },
 });
 
-
 axiosInstance.interceptors.request.use(
   async (config) => {
-    const token = await AsyncStorage.getItem('accessToken');
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
+    const accessToken = JSON.parse(await AsyncStorage.getItem("accessToken"));
+    const refreshToken = JSON.parse(await AsyncStorage.getItem("refreshToken"));
+    if (accessToken && refreshToken) {
+      config.headers.Authorization = `Bearer ${accessToken}`;
+      config.headers["x-refresh"] = `${refreshToken}`;
     }
+    // console.log(config.headers)
     return config;
   },
   (error) => {
     return Promise.reject(error);
+  }
+);
+
+axiosInstance.interceptors.response.use(
+  async (response) => {
+    return response;
+  },
+  (error) => {
+    return Promise.reject(error?.response?.data || error?.message);
   }
 );
 
