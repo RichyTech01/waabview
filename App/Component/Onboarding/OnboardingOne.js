@@ -10,7 +10,7 @@ const OnboardingOne = () => {
     return ( 
       <SafeAreaView className=" bg-white ">
         <View className=" ">
-          <View className={`bg-[#FFBAD5] rounded-full w-[300px] h-[300px] mx-auto justify-center ${windowHeight > 800 ? "mt-[25%] " : "mt-[20%]"}`}>
+          <View className={`bg-[#FFBAD5] rounded-full w-[300px] h-[300px] mx-auto justify-center ${windowHeight > 800 ? "mt-[25%]" : "mt-[15%]"}`}>
             <Image source={shoe} className="ml-[-60] mt-[30]"/>
           </View>
           <View className={`mx-[20px] items-center h-[78px] justify-between ${windowHeight > 800 ? "mt-[31%] " : "mt-[20%] "}`}>

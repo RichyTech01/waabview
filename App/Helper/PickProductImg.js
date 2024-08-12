@@ -1,5 +1,4 @@
 import { View, Text, FlatList, Image,TouchableOpacity  } from "react-native";
-import { useState } from "react";
 import * as ImagePicker from 'expo-image-picker';
 
 import SmallText from "../Common/SmallText";
@@ -7,8 +6,7 @@ const GalleryImg = require('../Assets/Icons/gallery 1.png')
 import DeleteIcon from "../Assets/Svg/deleteImg.svg"
 
 
-const PickProductImg = () => {
-    const [images, setImages] = useState([]);
+const PickProductImg = ({images, setImages}) => {
 
   const pickImages = async () => {
     const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();

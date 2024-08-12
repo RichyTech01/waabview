@@ -1,4 +1,4 @@
-import { View, SafeAreaView, Platform, KeyboardAvoidingView, ScrollView, Keyboard, ActivityIndicator, Alert } from "react-native";
+import { View, SafeAreaView, Platform, KeyboardAvoidingView, ScrollView, Keyboard, ActivityIndicator, Alert, Pressable } from "react-native";
 import { useState } from "react";
 import Input from "../../Common/TextInput";
 import Button from "../../Common/button";
@@ -30,7 +30,7 @@ const CreateAccountScreen = ({navigation}) => {
     
         const response = await ApiRegister({ email, firstname, lastname, password });
         console.log('User registered successfully:', response);
-        Alert.alert('User registered successfully')
+        
         {response && navigation.navigate('LogIn')}
         
       } catch (error) {
@@ -48,7 +48,7 @@ const CreateAccountScreen = ({navigation}) => {
               <KeyboardAvoidingView behavior={"padding"} enabled className="flex-1"> 
               <View className="flex-1">
               <ScrollView className="">
-              <View className={`flex-1 ${Platform.OS==='android' ? 'mt-[18px]':'mt-[12px]'}`} onPress={Keyboard.dismiss}>
+              <Pressable className={`flex-1 ${Platform.OS==='android' ? 'mt-[18px]':'mt-[12px]'}`} onPress={Keyboard.dismiss}>
                   <SmallText className="mx-auto ">Logo</SmallText>
             
                 <View className="w-[390px] mx-auto items-center mt-[38px] h-[49px] justify-between ">
@@ -93,7 +93,8 @@ const CreateAccountScreen = ({navigation}) => {
                         <SmallText className="mx-[18px] text-[10px] leading-[12.1px] mt-[14px]">
                            By creating an account I accept waabot <SmallText onPress={() => navigation.navigate('TermsAndCondition')} className="underline">terms and conditions</SmallText> 
                         </SmallText>
-                    {error && <SmallText className="text-red-400">{error}</SmallText>}
+
+                     {error && <SmallText className="text-red-400">{error}</SmallText>}
                         <Button disabled={!email || !fullName || !password} name={isRegistering?  <ActivityIndicator size="small" color="white" />  : 'Create Account '} onPress={handleRegister}/>
 
                         <View className="mt-[25] mx-auto ">
@@ -102,7 +103,7 @@ const CreateAccountScreen = ({navigation}) => {
 
                     </View>
                 </View>
-            </View>
+            </Pressable>
             </ScrollView>
             </View>
             </KeyboardAvoidingView>

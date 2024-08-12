@@ -4,9 +4,7 @@ import CustomText from "../../Common/CustomText";
 import SmallText from "../../Common/SmallText";
 import WaabotError from "../../Errors/WaabotError";
 import { useNavigation } from "@react-navigation/native";
-import ApiLogout from "../../Api/Auths/ApiLogout"
-import { clearTokens } from "../../Utils/Storage";
-
+import { ApiLogout } from "../../Api/Auths/ApiLogout";
 
 const SettingsImg = require('../../Assets/Icons/settingsIcon.png')
 const arrowRight = require('../../Assets/Icons/Vector (9).png')
@@ -21,14 +19,16 @@ const AccountOptionsUi = () => {
 
     const handleLogout = async () => {
       try {
-          const response = await clearTokens()
-         {response && navigation.navigate('LogIn')}
-         if (!response) {
-            console.log('error')
-         }
+         await ApiLogout(); 
+
+         navigation.reset({
+            index: 0,
+            routes: [{ name: 'AuthNavigator' }],
+          });
+       
       } catch (error) {
-          console.log(error.message)
-             throw new WaabotError(error.message)
+         console.error('Error logging out:', error.message);
+         throw new WaabotError('Logout failed', error.message);
       }
   }
 
@@ -113,7 +113,7 @@ const AccountOptionsUi = () => {
                    </View>
                 </Pressable>
 
-                <Pressable className="flex-row items-center justify-between " onPress={clearTokens}>
+                <Pressable className="flex-row items-center justify-between " onPress={handleLogout} >
                      <View className="w-[11%] h-[62.75px] justify-center ">
                         <View className="bg-[#FF000033] rounded-full w-[30px] h-[30px] justify-center items-center ">
                           <Image source={LogoutImg} />

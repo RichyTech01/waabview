@@ -45,12 +45,15 @@ const OnboardingScreen = ({navigation}) => {
             </Swiper>
 
         <View className="">
-                <View style={styles.pagination} className={`  ${windowHeight > 800 ? "mb-[-2%]":"mb-[-2%] " }`}>
+                <View style={styles.pagination} className={`${windowHeight > 800 ? "":"mb-[32% " }`}>
                     <View className="bg-[#E0E0E0]  " style={[styles.circle, currentPage === 0 && styles.active]} />
+
                     <View className="bg-[#EDEDED] " style={[styles.circle, currentPage === 1 && styles.active]} />
+
                     <View className="bg-[#EDEDED] " style={[styles.circle, currentPage === 2 && styles.active]} />
                 </View>
-                <View className={`space-y-3  ${windowHeight > 770 ? 'mb-[15%]': 'mb-[10%]'}`}>
+
+                <View className={`space-y-3 ${windowHeight > 770 ? 'mb-[15%]': 'mb-[10%]'}`}>
                     <View className={` `}>
                     <Button name={'Create account '} onPress={handleGetStarted}/>
                     </View>

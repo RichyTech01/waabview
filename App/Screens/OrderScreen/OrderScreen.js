@@ -1,11 +1,14 @@
 import { View, SafeAreaView, Pressable, Image, FlatList } from "react-native";
 import { useNavigation } from "@react-navigation/native";
+import { useEffect, useState } from "react";
 
 import NoData from "../../Common/NoData";
 import CustomText from "../../Common/CustomText";
 import SmallText from "../../Common/SmallText";
 import { OrderData } from "../../Data/StoreData";
 import ProductImg from "../../Assets/Svg/ProductImg.svg"
+import { GetOrderApi } from "../../Api/OrderApi";
+
 
 const downArrow = require('../../Assets/Icons/DownArrow.png')
 const sideArrow = require('../../Assets/Icons/Vector (9).png')
@@ -14,9 +17,23 @@ const sideArrow = require('../../Assets/Icons/Vector (9).png')
 const OrderScreen = () => {
 
   const navigation = useNavigation()
+ const [Order, setOrder] = useState([])
+  const getOrder = async () => {
+    try {
+       const response = await GetOrderApi()
+       setOrder(response);
+
+      } catch (error) {
+       console.log(error)
+    }
+  }
+ 
+  useEffect(()=> {
+    getOrder()
+  })
 
     return ( 
-        <SafeAreaView className={` py-[5]  bg-[#F7F7F7]`}>
+        <SafeAreaView className={` py-[5]  bg-[#F7F7F7] flex-1`}>
             <View className="mt-[12px] mx-[20px]">
                 <CustomText className="text-[18px] leading-[21.78px] font-[500]"> 
                     Orders
@@ -24,16 +41,18 @@ const OrderScreen = () => {
 
                 <View className="flex-row items-center justify-between mt-[8] py-3">
                         <View>
-                           <SmallText>6 stores</SmallText>
+                           <SmallText>{Order?.length ? Order === 1 ? 'store':'stores' :null}</SmallText>
                         </View>
-
-                        <Pressable className="flex-row justify-evenly items-center  bg-[#F1F1F1] rounded-[26px] w-[74px] h-[25px] ">
+                        {Order?.length? (
+                           <Pressable className="flex-row justify-evenly items-center  bg-[#F1F1F1] rounded-[26px] w-[74px] h-[25px] ">
                            <SmallText className="text-[12] leading-[14.52px] ">sort by</SmallText>
                            <Image source={downArrow}/>
                         </Pressable>
+                        ): null}
+                       
                   </View>
 
-                  {OrderData.length === 0 ? (
+                  {!Order?.length ? (
                    <View className="mt-[120]">
                   <NoData 
                     label={"No order yet"}
@@ -43,7 +62,7 @@ const OrderScreen = () => {
               ) : (
                 <View className="h-screen">
                   <FlatList  
-                     data={OrderData}
+                     data={Order}
                      renderItem={({item}) => {
                       return(
                         <Pressable className="border border-[#EFEFEF] rounded-[7px] h-[64px] bg-white flex-row items-center pl-2 justify-between mt-[5] flex-1" onPress={() => navigation.navigate('PublishedOrderDetailsS')}>

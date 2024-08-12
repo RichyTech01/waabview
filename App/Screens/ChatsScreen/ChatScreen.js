@@ -1,5 +1,5 @@
-import React, { useState, useCallback, useEffect, useRef, Platform, } from 'react';
-import { View, SafeAreaView, StyleSheet, KeyboardAvoidingView } from 'react-native';
+import React, { useState, useCallback, useEffect, useRef } from 'react';
+import { View, SafeAreaView, StyleSheet, KeyboardAvoidingView, Platform } from 'react-native';
 import { GiftedChat } from 'react-native-gifted-chat';
 import ChatHeader from '../../Component/ChatUi/ChatHeader';
 import SuggestionsModal from '../../Component/ChatUi/SuggestionsModal';
@@ -77,6 +77,7 @@ const ChatScreen = ({ navigation, route }) => {
   return (
     <View className="flex-1 ">
       <SafeAreaView className="flex-1 bg-white">
+        <KeyboardAvoidingView className="flex-1" behavior='height'>
         <View className=' flex-1'>
           <View className='h-[6.7% border-b-[#EFEFEF] '>
             <ChatHeader navigation={navigation} name={name} />
@@ -108,10 +109,10 @@ const ChatScreen = ({ navigation, route }) => {
               inverted={false}
               renderMessageImage={(props) => <MessageImage {...props} />}
               renderMessage={renderMessage}
-              // bottomOffset={Platform.OS === 'ios' ? null : 6}
             />
           </View>
         </View>
+        </KeyboardAvoidingView>
       </SafeAreaView>
     </View>
   );

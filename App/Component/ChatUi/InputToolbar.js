@@ -49,7 +49,7 @@ const InputToolbar = ({ text, setText, onSend, handleTextChange }) => {
     };
   
     return (
-      <KeyboardAvoidingView behavior={'padding'} >
+      <KeyboardAvoidingView behavior={'height'}>
         <View className="bg-white justify-center-">
         <View className="flex-row items-center justify-between mx-[20] space-x-[2%] h-[69]">
           <View className="w-[12%]">

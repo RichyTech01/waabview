@@ -1,45 +1,50 @@
-import axios from 'axios';
-import { getItem } from '../Utils/Storage';
+import axios from "axios";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
-const baseURL = 'https://api.waabot.com/api/v1'; 
+const baseURL = "https://v2.waabot.com/api/v2";
 
 const axiosInstance = axios.create({
   baseURL,
   timeout: 10000,
   headers: {
-    'Content-Type': 'application/json',
+    "Content-Type": "application/json",
   },
 });
 
 axiosInstance.interceptors.request.use(
   async (config) => {
+    let accessToken = await AsyncStorage.getItem("accessToken");
+
+    let refreshToken = await AsyncStorage.getItem("refreshToken");
     try {
-      const accessToken = await getItem('accessToken');
-      if (accessToken) {
-        config.headers['Authorization'] = `Bearer ${accessToken}`;
-      }
-    } catch (error) {
-      console.error('Error retrieving access token:', error);
+      accessToken = JSON.parse(await AsyncStorage.getItem("accessToken"));
+    } catch (error) {}
+
+    try {
+      refreshToken = JSON.parse(await AsyncStorage.getItem("refreshToken"));
+    } catch (error) {}
+
+    if (accessToken && refreshToken) {
+      config.headers.Authorization = `Bearer ${accessToken}`;
+      config.headers["x-refresh"] = `${refreshToken}`;
     }
+    // console.log(config.headers)
+
     return config;
   },
-  (error) => Promise.reject(error)
+  (error) => {
+    return Promise.reject(error);
+  }
 );
 
-
 axiosInstance.interceptors.response.use(
-  (response) => {
-      // response.data
-      return response?.data;
-  }, // Pass through successful responses
+  async (response) => {
+    return response;
+  },
   (error) => {
-      if (error.response) {
-          const errorData = error.response?.data;
-          throw new Error(JSON.stringify(errorData?.message || errorData));
-      } else {
-          throw new Error(error.message || error.errors[0]);
-      }
+    return Promise.reject(error?.response?.data || error?.message);
   }
 );
 
 export default axiosInstance;
+

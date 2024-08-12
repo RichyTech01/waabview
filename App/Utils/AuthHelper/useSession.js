@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import GetSession from "../../Api/Auths/GetSession";
 import { useNavigation } from "@react-navigation/native";
 
 

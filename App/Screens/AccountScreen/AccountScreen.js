@@ -1,15 +1,38 @@
 import { View, SafeAreaView, StatusBar, ScrollView } from "react-native";
 
+import { useState, useEffect } from "react";
 import CustomText from "../../Common/CustomText";
 import SmallText from "../../Common/SmallText";
 import AccountOptionsUi from "../../Component/AccountUi/AccountOptionsUi";
 
+import getUser from "../../Api/ProfileApi/User";
 
 
 
 const AccountScreen = (navigation) => {
+    const [user, setUser] = useState('')
 
+   useEffect(() => {
+    const fetchUserDetails = async () => {
+
+        try {
+            const response = await getUser()
+            setUser(response)
+
+            console.log(response)
+        } catch (error) {
+            
+        }
+    } 
+    fetchUserDetails()
+   }, [])
    
+   const formatDate = (dateString) => {
+    const date = new Date(dateString);
+    const options = { day: 'numeric', month: 'long', year: 'numeric' };
+    return date.toLocaleDateString('en-GB', options);
+};
+
     return ( 
         <SafeAreaView className="x bg-white flex-1">
             <ScrollView>
@@ -18,8 +41,8 @@ const AccountScreen = (navigation) => {
             <View className="mt-[30px] #EFEFEF">
                 <View className="rounded-full bg-green-300 h-[80px] w-[80px] mx-auto "></View>
                 <View className="mx-auto mt-[15px] items-center ">
-                    <CustomText  className="font-[500] text-[16px] leading-[19.36px]  ">Bankole Ona ara </CustomText>
-                    <SmallText  className="text-[#00000080] text-[12px] leading-[14.52px] ">Joined 12th May, 2024</SmallText>
+                    <CustomText  className="font-[500] text-[16px] leading-[19.36px]  ">{user.firstname} {user.lastname}</CustomText>
+                    <SmallText  className="text-[#00000080] text-[12px] leading-[14.52px] ">Joined {formatDate(user.createdAt)}</SmallText>
                 </View>
 
                 <View className="flex-row justify-around mx-[17px] mt-[30px]">

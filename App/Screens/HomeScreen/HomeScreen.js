@@ -41,7 +41,7 @@ const HomeScreen = ({navigation}) => {
 
                     
                 <ScrollView className="">
-                <View className="pb-[55]">
+                <View className="pb-[45]">
 
                     <View className="bg-white h-[186px] rounded-[10px] mx-[19px] mt-[2px] border border-[#EFEFEF] p-3">
                         <View className="flex-row justify-between ">
@@ -89,8 +89,8 @@ const HomeScreen = ({navigation}) => {
                         </View>
                     </View>
 
-                    <View className="min-h-[300px] mx-[19px]">
-                    <View className="mt-[20px] flex-row justify-between  ">
+                    <View className="min-h-[300px] ">
+                    <View className="mt-[20px] flex-row justify-between mx-[19px] ">
                             <CustomText className="text-[16px] font-[500] ">Popular products</CustomText>
                             <Pressable onPress={() => navigation.navigate('PublishedStoreDetailsS', {category:'Products'})} className="flex-row items-center w-[52.5px] justify-between ">
                               <SmallText className="text-[12px] leading-[14.52px]  ">See all</SmallText>

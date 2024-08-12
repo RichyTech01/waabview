@@ -2,14 +2,12 @@ import { View, SafeAreaView, TextInput, Switch, KeyboardAvoidingView, ScrollView
 import { useState } from "react";
 
 import CustomText from "../../Common/CustomText";
-import SmallText from "../../Common/SmallText";
 import Input from "../../Common/TextInput";
 import Header from "../../Common/Header";
 import Button from "../../Common/button";
 import PickProductImg from "../../Helper/PickProductImg";
 import ToggleSwitch from "../../Common/Switch";
 
-const GalleryImg = require('../../Assets/Icons/gallery 1.png')
 
 const EditProductDetailScreen = () => {
 
@@ -35,13 +33,13 @@ const EditProductDetailScreen = () => {
                      <View className="mt-[20px]">
                         <Input label={"Price in (NGN)"} />
                      </View>
-
+ 
                      <View className="mt-[20px]  ">
                         <Input label={"In Stock"} />
                      </View>
 
                      <View className="mx-[20px] mt-[20px] h-[231px] justify-between flex-col ">
-                       <CustomText className="text-[12px] font-[500] leading-[14.52px] text-[#1E1E1E] opacity-80   ">Description</CustomText>
+                       <CustomText className="text-[12px] font-[500] leading-[14.52px] text-[#1E1E1E] opacity-80 ">Description</CustomText>
                            <TextInput 
                               multiline
                               numberOfLines={4}

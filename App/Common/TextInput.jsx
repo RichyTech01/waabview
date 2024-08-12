@@ -3,7 +3,7 @@ import { useState } from "react";
 import CustomText from "./CustomText";
 import SmallText from "./SmallText";
 
-const Input = ({label, value, onChangeText, secureTextEntry, placeholder, error }) => {
+const Input = ({label, value, onChangeText, secureTextEntry, placeholder, error , keyboardType, inputMode}) => {
 
    const [isFocused, setIsFocused] = useState(false)
 
@@ -20,6 +20,8 @@ const Input = ({label, value, onChangeText, secureTextEntry, placeholder, error 
                onChangeText={onChangeText}
                secureTextEntry={secureTextEntry}
                autoCorrect={false}
+               keyboardType={keyboardType}
+               inputMode={inputMode}
             />
         </View>
      );

@@ -71,12 +71,8 @@ const PublishedStoreDetailsScreen = () => {
                      {selectedCategory  === 'Orders' && <PublishedOrderList /> } 
                      {selectedCategory  === 'Delivery' && <PublishedDeliveryList /> } 
                      {selectedCategory  === 'Customize' && <PublishedCustomizeList /> } 
-                    
                 </View>
                 
-    
-           
-    
             </SafeAreaView>
          );
     }

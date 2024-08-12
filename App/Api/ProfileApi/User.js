@@ -4,8 +4,8 @@ import WaabotError from "../../Errors/WaabotError";
 const getUser = async () => {
     try {
       const response = await axiosInstance.get('/users');
-      return response.data; 
-
+      return response.data.data; 
+     
     } catch (error) {
 
       console.error('Error fetching user profile:', error);

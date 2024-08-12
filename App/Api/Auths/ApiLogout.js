@@ -1,14 +1,18 @@
-import { clearTokens } from "../../Utils/Storage";
+import { clearTokens, removeItem  } from "../../Utils/Storage";
 
 
-const ApiLogout = async () => {
+export const ApiLogout = async () => {
     try {
-      const response = await clearTokens()
-      return response;
-      } catch (error) {
-        console.error("Error deleting session from API", error);
-        throw new WaabotError('error', error)
-      }
+        await removeItem('accessToken');
+        await removeItem('refreshToken');
+    
+        console.log('Logged out successfully.');
+  
+      await clearTokens();
+  
+    } catch (error) {
+      console.log('Error logging out:', error.message);
+      throw new WaabotError('Logout failed');
     }
+  };
 
-export default ApiLogout;

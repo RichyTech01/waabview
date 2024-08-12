@@ -1,4 +1,4 @@
-import { View,  SafeAreaView, Image, TouchableOpacity, Pressable  } from "react-native";
+import { View,  SafeAreaView, Image, TouchableOpacity,  } from "react-native";
 import { useState } from "react";
 
 import CustomText from "../../../../Common/CustomText";

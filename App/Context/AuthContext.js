@@ -1,60 +1,35 @@
-import { createContext, useState, useEffect } from "react";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import GetSession from "../Api/Auths/GetSession";
-import * as SplashScreen from 'expo-splash-screen';
-import axiosInstance from "../Api/Api";
-import WaabotError from "../Errors/WaabotError";
+import { createContext, useState, useEffect } from 'react';
+import { storeTokens, getItem, removeItem } from '../Utils/Storage';
+import {  ApiLogout } from '../Api/Auths/ApiLogIn';
 
 export const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
-  const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
 
   useEffect(() => {
-    const checkSession = async () => {
-      try {
-        SplashScreen.preventAutoHideAsync(); 
-        const session = await GetSession();
-        if (session) {
-          setUser(session.user);
-        }
-      } catch (error) {
-        console.log("Error during session check:", error);
-      } finally {
-        setLoading(false);
-        SplashScreen.hideAsync(); // Hide splash screen
-      }
+    const checkAuthStatus = async () => {
+      const accessToken = await getItem('accessToken');
+      setIsAuthenticated(!!accessToken);
     };
-
-    checkSession();
+    checkAuthStatus();
   }, []);
 
-  const signIn = async (data) => {
+  const handleLogout = async (navigation) => {
     try {
-      await setItem("accessToken", data.accessToken);
-      await setItem("refreshToken", data.refreshToken);
-      // const response = await axiosInstance.get('/sessions')
-      // return response.data 
-      setUser(data.user, response);
+      await ApiLogout();
+      setIsAuthenticated(false);
+      navigation.reset({
+        index: 0,
+        routes: [{ name: 'AuthNavigator' }],
+      });
     } catch (error) {
-      console.log("Error during sign in:", error);
-      throw new WaabotError('error', error.message)
-    }
-  };
-
-  const signOut = async () => {
-    try {
-      await AsyncStorage.removeItem("accessToken");
-      await AsyncStorage.removeItem("refreshToken");
-      setUser(null);
-    } catch (error) {
-      console.log("Error during sign out:", error);
+      console.error('Error logging out:', error.message);
     }
   };
 
   return (
-    <AuthContext.Provider value={{ user, loading, signIn, signOut }}>
+    <AuthContext.Provider value={{ isAuthenticated, handleLogout }}>
       {children}
     </AuthContext.Provider>
   );

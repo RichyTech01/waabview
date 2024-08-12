@@ -6,7 +6,7 @@ import AuthNavigator from './App/Navigatiors/AuthNavigator';
 import { useFonts } from 'expo-font';
 import * as SplashScreen from 'expo-splash-screen';
 import { getItem } from './App/Utils/Storage';
-
+import { StoreProvider } from './App/Context/IdContext';
 
 SplashScreen.preventAutoHideAsync()
 
@@ -23,28 +23,31 @@ export default App = () => {
 
   
     useEffect(() => {
-      if (fontLoaded) {
+      if (fontLoaded || !checkAuthStatus) {
         SplashScreen.hideAsync();
       }
     }, [fontLoaded]);
 
+    const checkAuthStatus = async () => {
+      const accessToken = await getItem('accessToken');
+      if (accessToken) {
+        setIsAuthenticated(true);
+      } else{
+        setIsAuthenticated(false)
+      }
+    };
 
     useEffect(() => {
-      const checkAuthStatus = async () => {
-        const accessToken = await getItem('accessToken');
-        if (accessToken) {
-          setIsAuthenticated(true);
-        }
-      };
-  
       checkAuthStatus();
     }, []);
 
   return (
-    <NavigationContainer >
-       <StatusBar barStyle={'default'} backgroundColor={'white'} />
-       {isAuthenticated ? <MainStackNavigator /> : <AuthNavigator />}
+    <StoreProvider>
+      <NavigationContainer >
+          <StatusBar barStyle={'default'} backgroundColor={'white'} />
+         {isAuthenticated ? <MainStackNavigator /> : <AuthNavigator />}
        </NavigationContainer>
+    </StoreProvider>
   );
 }
 
