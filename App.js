@@ -1,5 +1,5 @@
 import { StatusBar } from 'react-native';
-import { useEffect, useState , useContext} from 'react';
+import { useEffect, useState } from 'react';
 import { NavigationContainer } from '@react-navigation/native'; 
 import MainStackNavigator from './App/Navigatiors/MainStackNavigator';
 import AuthNavigator from './App/Navigatiors/AuthNavigator';
@@ -14,7 +14,6 @@ export default App = () => {
 
     const [isAuthenticated, setIsAuthenticated] = useState(false)
 
-
     const [fontLoaded] = useFonts({
       'Inter-Medium': require("./App/Assets/Fonts/Inter/static/Inter-Medium.ttf"),
       'Inter-Regular': require("./App/Assets/Fonts/Inter/static/Inter-Regular.ttf"),
@@ -23,7 +22,7 @@ export default App = () => {
 
   
     useEffect(() => {
-      if (fontLoaded || !checkAuthStatus) {
+      if (fontLoaded || !checkAuthStatus ) {
         SplashScreen.hideAsync();
       }
     }, [fontLoaded]);

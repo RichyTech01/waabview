@@ -11,9 +11,6 @@ import ToggleSwitch from "../../Common/Switch";
 
 const EditProductDetailScreen = () => {
 
-   const [isEnabled, setIsEnabled] = useState(false);
-   const toggleSwitch = () => setIsEnabled(previousState => !previousState);
-
     return ( 
       <KeyboardAvoidingView className="flex-1 " onPointerCancel={Keyboard.dismiss} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
         <SafeAreaView className="flex-1 bg-white ">
@@ -51,7 +48,7 @@ const EditProductDetailScreen = () => {
                        <View className="flex-row items-center mt-[12px] mx-[20] ">
                         <CustomText className="text-[#000000B2] text-[12px] leading-[14.52px] font-[500]  ">This product contains one or more physical goods</CustomText>
                         <View className="">
-                           <ToggleSwitch/>
+                           <ToggleSwitch />
                         </View>
                         </View>                        
                    </View>

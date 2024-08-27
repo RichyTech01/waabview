@@ -1,8 +1,9 @@
 import { View, Image, SafeAreaView, ImageBackground, TouchableOpacity, ScrollView, Platform } from "react-native";
 import { CommonActions } from "@react-navigation/native";
-
-
 import CustomText from "../../../Common/CustomText";
+import DeleteProduct from "./DeleteProduct";
+import { useContext } from "react";
+import StoreContext from "../../../Context/IdContext";
 import SmallText from "../../../Common/SmallText";
 const Img = require('../../../Assets/Icons/Rectangle 108.png')
 const backArrow = require('../../../Assets/Icons/backArrow.png')
@@ -10,6 +11,18 @@ const backArrow = require('../../../Assets/Icons/backArrow.png')
 const StoreProductDetails = ({navigation, route}) => {
 
     const {item} = route.params;
+    const {storeId} = useContext(StoreContext)
+    
+    const HandleDeleteProduct = async () => {
+        console.log('storedID ',storeId)
+        try {
+            const response = await DeleteProduct(item._id, storeId)
+            {response && navigation.dispatch(CommonActions.goBack())} 
+            console.log('response',response)
+        } catch (error) {
+            console.log(error)
+        }
+    }
 
     return ( 
             <View className="h-screen bg-white">
@@ -64,7 +77,7 @@ const StoreProductDetails = ({navigation, route}) => {
                              <CustomText className="text-[14px] font-[500] leading-[16.94px] text-white">Edit product details</CustomText>
                      </TouchableOpacity>
 
-                        <TouchableOpacity className="border border-[#FF0000] rounded-[10px] h-[50px] justify-center items-center w-[32.5%]">
+                        <TouchableOpacity className="border border-[#FF0000] rounded-[10px] h-[50px] justify-center items-center w-[32.5%]" onPress={HandleDeleteProduct}>
                             <CustomText className="text-[14px] font-[500] leading-[16.94px] text-[#FF0000]">Remove</CustomText>
                         </TouchableOpacity>
                   </View>

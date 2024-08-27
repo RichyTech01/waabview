@@ -49,10 +49,8 @@ const AddProductScreen = ({ navigation, route }) => {
   }, []);
 
   const addProductsToStore = async () => {
-    {
-      checkedProducts.length === 0 && Alert.alert("No products selected.");
-    }
-    console.log(productId);
+    { checkedProducts.length === 0 && Alert.alert("No products selected.");}
+     console.log(productId);
     try {
         const response = await AddProductToStoreApi(productId, checkedProducts);
         if (response) {

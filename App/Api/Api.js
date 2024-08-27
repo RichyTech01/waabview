@@ -22,7 +22,7 @@ axiosInstance.interceptors.request.use(
 
     try {
       refreshToken = JSON.parse(await AsyncStorage.getItem("refreshToken"));
-    } catch (error) {}
+    } catch (error) {}     
 
     if (accessToken && refreshToken) {
       config.headers.Authorization = `Bearer ${accessToken}`;

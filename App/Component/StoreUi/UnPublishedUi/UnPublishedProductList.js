@@ -33,7 +33,6 @@ const UnPublishedProductList = ({ productId }) => {
 
   const fetchProduct = async () => {
     try {
-      console.log(storeId);
       const response = await UnpublishedProductApi(productId);
       setProducts(response);
       setRefreshing(false);

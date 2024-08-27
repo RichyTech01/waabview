@@ -14,17 +14,17 @@ const ApiRegister = async ({ email, firstname, lastname, password }) => {
     console.log('Registration response:', response.data);
     return response.data;
   } catch (error) {
-    console.error('Registration error:', error);
+    console.error('Registration error:', error.message);
 
-    let errorMessage = 'Registration failed';
+    // let errorMessage = 'Registration failed';
 
-    if (error.response) {
-      if (error.response.status === 400) {
-        errorMessage = error.response.data.message || 'Invalid registration data';
-      } else if (error.response.status === 409) {
-        errorMessage = 'User already exists';
-      }
-    }
+    // if (error.response) {
+    //   if (error.response.status === 400) {
+    //     errorMessage = error.response.data.message || 'Invalid registration data';
+    //   } else if (error.response.status === 409) {
+    //     errorMessage = 'User already exists';
+    //   }
+    // }
     
     throw new WaabotError(errorMessage);
   }
