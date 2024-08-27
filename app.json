@@ -1,11 +1,7 @@
 {
   "expo": {
     "name": "Waabot Shopfront",
-<<<<<<< HEAD
     "slug": "Waabot Shopfront",
-=======
-    "slug": "waabot-app",
->>>>>>> 74db6b6e97e63b6ee4d2f003c1de206eaafb0c16
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./App/Assets/Icons/Logo.png",
