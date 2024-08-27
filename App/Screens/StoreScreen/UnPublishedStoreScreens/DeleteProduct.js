@@ -3,7 +3,7 @@ import axiosInstance from "../../../Api/Api";
 const DeleteProduct = async (productId, storeId) => {
     
     try {
-        const response = await axiosInstance.delete(`/storefronts/${storeId}/products/remove`, {
+        const response = await axiosInstance.post(`/storefronts/${storeId}/products/remove`, {
             products: productId
         });
         console.log('productId', productId)
